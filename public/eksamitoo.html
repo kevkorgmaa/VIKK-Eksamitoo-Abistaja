@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIKK Eksamitöö Abirakendus — IT-süsteemide nooremspetsialist</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1c2128;
+    --border: #30363d;
+    --border2: #3d444d;
+    --text: #e6edf3;
+    --text2: #7d8590;
+    --text3: #484f58;
+    --accent: #2ea043;
+    --accent2: #3fb950;
+    --accent-dim: #1a3a20;
+    --blue: #388bfd;
+    --blue-dim: #1a2d52;
+    --yellow: #d29922;
+    --yellow-dim: #3a2f0a;
+    --red: #f85149;
+    --red-dim: #3d1111;
+    --purple: #bc8cff;
+    --purple-dim: #2d1f4e;
+    --orange: #f0883e;
+    --orange-dim: #3d2006;
+    --radius: 6px;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ── */
+  .shell {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: 56px 1fr;
+    min-height: 100vh;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    grid-column: 1 / -1;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-logo {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--accent2);
+    letter-spacing: -0.5px;
+  }
+  .topbar-sep { color: var(--border2); }
+  .topbar-title { color: var(--text2); font-size: 13px; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .progress-pill {
+    background: var(--accent-dim);
+    color: var(--accent2);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    overflow-y: auto;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+  }
+  .nav-section {
+    padding: 0 12px 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 12px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    cursor: pointer;
+    color: var(--text2);
+    font-size: 13px;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    position: relative;
+  }
+  .nav-item:hover { background: var(--bg3); color: var(--text); }
+  .nav-item.active {
+    background: var(--bg3);
+    color: var(--accent2);
+    border-left-color: var(--accent);
+  }
+  .nav-item .nav-icon { font-size: 15px; width: 18px; text-align: center; }
+  .nav-badge {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--bg);
+    color: var(--text3);
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+  .nav-badge.done { background: var(--accent-dim); color: var(--accent2); }
+
+  /* MAIN */
+  .main {
+    padding: 24px;
+    overflow-y: auto;
+    max-height: calc(100vh - 56px);
+  }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+  }
+  .card-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .card-body { padding: 18px; }
+  .card-tag {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .tag-blue { background: var(--blue-dim); color: var(--blue); }
+  .tag-green { background: var(--accent-dim); color: var(--accent2); }
+  .tag-yellow { background: var(--yellow-dim); color: var(--yellow); }
+  .tag-red { background: var(--red-dim); color: var(--red); }
+  .tag-purple { background: var(--purple-dim); color: var(--purple); }
+  .tag-orange { background: var(--orange-dim); color: var(--orange); }
+
+  /* PAGE HEADER */
+  .page-header { margin-bottom: 24px; }
+  .page-header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .page-header p { color: var(--text2); font-size: 13px; }
+
+  /* FORM ELEMENTS */
+  input[type="text"], input[type="number"], textarea, select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    padding: 8px 12px;
+    width: 100%;
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 80px; }
+  label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 5px; font-weight: 500; }
+  .form-row { margin-bottom: 14px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    font-family: var(--sans);
+  }
+  .btn-green { background: var(--accent); color: #fff; }
+  .btn-green:hover { background: var(--accent2); }
+  .btn-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
+  .btn-blue:hover { background: var(--blue); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--bg3); color: var(--text); }
+  .btn-red { background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }
+  .btn-red:hover { background: var(--red); color: #fff; }
+
+  /* CHECKLIST */
+  .checklist { display: flex; flex-direction: column; gap: 2px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.1s;
+    border: 1px solid transparent;
+  }
+  .check-item:hover { background: var(--bg3); }
+  .check-item.checked { background: var(--accent-dim); border-color: var(--accent-dim); }
+  .check-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; cursor: pointer; }
+  .check-label { font-size: 13px; color: var(--text); flex: 1; }
+  .check-item.checked .check-label { color: var(--text2); text-decoration: line-through; }
+  .check-desc { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap { background: var(--bg); border-radius: 20px; height: 6px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 20px; background: var(--accent); transition: width 0.4s ease; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 6px; font-family: var(--mono); }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+  }
+  .tl-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+    flex-shrink: 0;
+  }
+  .tl-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 2px solid var(--border2);
+    flex-shrink: 0;
+    z-index: 1;
+    transition: all 0.2s;
+  }
+  .tl-dot.done { background: var(--accent); border-color: var(--accent2); }
+  .tl-dot.active { background: var(--blue); border-color: #388bfd; box-shadow: 0 0 0 4px var(--blue-dim); }
+  .tl-dot.overdue { background: var(--red); border-color: var(--red); }
+  .tl-line { width: 2px; background: var(--border); flex: 1; min-height: 20px; }
+  .tl-content { padding-bottom: 20px; flex: 1; }
+  .tl-date { font-family: var(--mono); font-size: 11px; color: var(--text2); margin-bottom: 3px; }
+  .tl-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .tl-desc { font-size: 12px; color: var(--text2); }
+
+  /* CRITERIA TABLE */
+  .criteria-grid { display: flex; flex-direction: column; gap: 10px; }
+  .criteria-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .criteria-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .criteria-body { flex: 1; }
+  .criteria-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .criteria-min { font-size: 11px; color: var(--text2); font-style: italic; }
+  .criteria-status { display: flex; align-items: center; gap: 6px; font-size: 11px; margin-top: 8px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* COMPETENCY TAGS */
+  .comp-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .comp-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .comp-tag:hover { border-color: var(--accent); color: var(--accent2); }
+  .comp-tag.selected { background: var(--accent-dim); border-color: var(--accent); color: var(--accent2); }
+
+  /* HOURS TRACKER */
+  .hours-ring-wrap { display: flex; align-items: center; gap: 24px; }
+  .hours-ring { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
+  .hours-ring svg { transform: rotate(-90deg); }
+  .hours-ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+  }
+  .hours-big { font-size: 24px; font-weight: 600; color: var(--text); }
+  .hours-small { font-size: 10px; color: var(--text2); }
+  .hours-info { flex: 1; }
+  .hours-stat { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .hours-stat:last-child { border-bottom: none; }
+  .hours-stat-label { color: var(--text2); font-size: 12px; }
+  .hours-stat-val { font-family: var(--mono); font-size: 12px; color: var(--text); font-weight: 500; }
+
+  /* LOG TABLE */
+  .log-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .log-table th { text-align: left; padding: 8px 12px; color: var(--text2); font-weight: 500; font-family: var(--mono); font-size: 11px; border-bottom: 1px solid var(--border); }
+  .log-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .log-table tr:last-child td { border-bottom: none; }
+  .log-table tr:hover td { background: var(--bg3); }
+  .delete-btn { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 3px; }
+  .delete-btn:hover { color: var(--red); background: var(--red-dim); }
+
+  /* STRUCTURE BUILDER */
+  .struct-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 6px;
+    background: var(--bg);
+    cursor: grab;
+  }
+  .struct-item:active { cursor: grabbing; }
+  .struct-handle { color: var(--text3); font-size: 14px; cursor: grab; }
+  .struct-level { font-family: var(--mono); font-size: 11px; color: var(--text2); width: 30px; }
+  .struct-name { flex: 1; font-size: 13px; }
+  .struct-item.level-1 { background: var(--bg2); border-color: var(--border2); }
+  .struct-item.level-2 { margin-left: 20px; border-style: dashed; }
+
+  /* QUICK STATUS */
+  .status-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-val { font-family: var(--mono); font-size: 24px; font-weight: 600; color: var(--text); }
+  .stat-label { font-size: 11px; color: var(--text2); margin-top: 3px; }
+
+  /* BADGES */
+  .badge { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+  .badge-green { background: var(--accent-dim); color: var(--accent2); }
+  .badge-yellow { background: var(--yellow-dim); color: var(--yellow); }
+  .badge-red { background: var(--red-dim); color: var(--red); }
+  .badge-blue { background: var(--blue-dim); color: var(--blue); }
+  .badge-gray { background: var(--bg3); color: var(--text2); }
+
+  /* AI HELPER */
+  .ai-bubble {
+    background: var(--purple-dim);
+    border: 1px solid var(--purple);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .ai-icon { color: var(--purple); font-size: 16px; margin-right: 6px; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* HINT BOX */
+  .hint {
+    background: var(--blue-dim);
+    border: 1px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .hint strong { color: var(--blue); }
+  .warn {
+    background: var(--yellow-dim);
+    border: 1px solid var(--yellow);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .warn strong { color: var(--yellow); }
+
+  /* FLEX UTILS */
+  .flex { display: flex; align-items: center; gap: 10px; }
+  .flex-between { display: flex; align-items: center; justify-content: space-between; }
+  .gap-8 { gap: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .mb-12 { margin-bottom: 12px; }
+  .mb-16 { margin-bottom: 16px; }
+  .text2 { color: var(--text2); font-size: 12px; }
+  .mono { font-family: var(--mono); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .shell { grid-template-columns: 1fr; grid-template-rows: 56px auto 1fr; }
+    .sidebar { position: fixed; left: -220px; top: 56px; z-index: 90; height: calc(100vh - 56px); transition: left 0.3s; }
+    .sidebar.open { left: 0; }
+    .main { grid-column: 1; }
+    .status-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+    .menu-btn { display: flex; }
+  }
+  .menu-btn { display: none; background: none; border: none; color: var(--text2); font-size: 20px; cursor: pointer; padding: 6px; }
+
+  /* TOOLTIP */
+  [title] { cursor: help; }
+
+  /* ANIMATIONS */
+  .panel.active { animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION COLLAPSE */
+  .collapsible { cursor: pointer; user-select: none; }
+  .collapsible::after { content: ' ▾'; font-size: 10px; color: var(--text2); }
+  .collapsible.collapsed::after { content: ' ▸'; }
+
+  /* RATING STARS */
+  .rating-group { display: flex; gap: 4px; }
+  .rating-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text2);
+    font-size: 11px;
+    font-family: var(--mono);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s;
+  }
+  .rating-btn:hover, .rating-btn.sel { background: var(--accent-dim); border-color: var(--accent); color: var(--accent2); }
+
+  .note-area {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    color: var(--text);
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+
+  .inline-btn {
+    background: none;
+    border: none;
+    color: var(--blue);
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: underline;
+    padding: 0;
+    font-family: var(--sans);
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <span class="topbar-logo">VIKK</span>
+    <span class="topbar-sep">/</span>
+    <span class="topbar-title">Eksamitöö Abirakendus — IT-süsteemide nooremspetsialist, tase 4</span>
+    <div class="topbar-right">
+      <span class="progress-pill" id="global-progress">Laen...</span>
+    </div>
+  </header>
+
+  <!-- SIDEBAR NAV -->
+  <nav class="sidebar" id="sidebar">
+    <div class="nav-section">Ülevaade</div>
+    <div class="nav-item active" onclick="showPanel('dashboard')">
+      <span class="nav-icon">🏠</span> Armatuurlaud
+    </div>
+
+    <div class="nav-section">Planeerimine</div>
+    <div class="nav-item" onclick="showPanel('project')">
+      <span class="nav-icon">📋</span> Projekti andmed
+    </div>
+    <div class="nav-item" onclick="showPanel('structure')">
+      <span class="nav-icon">🗂️</span> Töö struktuur
+    </div>
+    <div class="nav-item" onclick="showPanel('hours')">
+      <span class="nav-icon">⏱️</span> Tundide jälgija
+    </div>
+
+    <div class="nav-section">Sisu</div>
+    <div class="nav-item" onclick="showPanel('checklist')">
+      <span class="nav-icon">✅</span> Koostamise kontroll
+      <span class="nav-badge" id="badge-checklist">–</span>
+    </div>
+    <div class="nav-item" onclick="showPanel('format')">
+      <span class="nav-icon">📐</span> Vormistuse kontroll
+      <span class="nav-badge" id="badge-format">–</span>
+    </div>
+    <div class="nav-item" onclick="showPanel('sources')">
+      <span class="nav-icon">📚</span> Allikate haldur
+    </div>
+
+    <div class="nav-section">Hindamine</div>
+    <div class="nav-item" onclick="showPanel('criteria')">
+      <span class="nav-icon">🎯</span> Hindamiskriteeriumid
+    </div>
+    <div class="nav-item" onclick="showPanel('competences')">
+      <span class="nav-icon">🧠</span> Kompetentsid
+    </div>
+
+    <div class="nav-section">Kaitsmine</div>
+    <div class="nav-item" onclick="showPanel('defence')">
+      <span class="nav-icon">🎤</span> Kaitsmise ettevalmistus
+    </div>
+    <div class="nav-item" onclick="showPanel('timeline')">
+      <span class="nav-icon">📅</span> Ajakava
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="page-header">
+        <h1>🏠 Armatuurlaud</h1>
+        <p>Sinu eksamitöö kokkuvõtlik ülevaade</p>
+      </div>
+
+      <div class="status-grid" id="stat-grid">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-hours">0</div>
+          <div class="stat-label">tundi logitud / 156</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-content">0%</div>
+          <div class="stat-label">koostamine täidetud</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-format">0%</div>
+          <div class="stat-label">vormistus täidetud</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-sources">0</div>
+          <div class="stat-label">allikat lisatud</div>
+        </div>
+      </div>
+
+      <!-- Project summary -->
+      <div class="card" id="dash-project-card">
+        <div class="card-header">
+          <span>📋</span>
+          <span class="card-title">Projekti info</span>
+          <button class="btn btn-ghost" style="margin-left:auto;font-size:12px" onclick="showPanel('project')">Muuda →</button>
+        </div>
+        <div class="card-body" id="dash-project-body">
+          <span class="text2">Projekti andmed pole veel sisestatud. <button class="inline-btn" onclick="showPanel('project')">Alusta siit →</button></span>
+        </div>
+      </div>
+
+      <!-- Deadline alert -->
+      <div class="card">
+        <div class="card-header">
+          <span>📅</span>
+          <span class="card-title">Lähimad tähtajad</span>
+        </div>
+        <div class="card-body">
+          <div class="timeline" id="dash-timeline"></div>
+        </div>
+      </div>
+
+      <!-- Quick criteria -->
+      <div class="card">
+        <div class="card-header">
+          <span>🎯</span>
+          <span class="card-title">Miinimumkriteeriumide staatus</span>
+          <button class="btn btn-ghost" style="margin-left:auto;font-size:12px" onclick="showPanel('criteria')">Kõik kriteeriumid →</button>
+        </div>
+        <div class="card-body" id="dash-criteria"></div>
+      </div>
+
+      <!-- TI note -->
+      <div class="warn">
+        <strong>⚠️ TI kasutamine:</strong> Tehisintellekti kasutamine on lubatud abivahendina, kuid töö peab olema sinu enda kirjutatud. TI kasutamine <strong>tuleb dokumenteerida</strong> sissejuhatuses. TI poolt genereeritud teksti ei tohi kopeerida. TI ei ole aktsepteeritav allikas.
+      </div>
+    </div>
+
+    <!-- ══ PROJECT INFO ══ -->
+    <div class="panel" id="panel-project">
+      <div class="page-header">
+        <h1>📋 Projekti andmed</h1>
+        <p>Sisesta oma eksamitöö põhiandmed</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Üldandmed</span></div>
+        <div class="card-body">
+          <div class="form-row">
+            <label>Sinu täisnimi</label>
+            <input type="text" id="p-name" placeholder="Eesnimi Perenimi" oninput="saveProject()">
+          </div>
+          <div class="form-row">
+            <label>Eksamitöö pealkiri</label>
+            <input type="text" id="p-title" placeholder="nt. Ettevõtte serveritaristu optimeerimine" oninput="saveProject()">
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Juhendaja nimi (koolipoolne)</label>
+              <input type="text" id="p-supervisor" placeholder="Eesnimi Perenimi" oninput="saveProject()">
+            </div>
+            <div class="form-row">
+              <label>Juhendaja nimi (praktikapoolne)</label>
+              <input type="text" id="p-supervisor2" placeholder="Eesnimi Perenimi" oninput="saveProject()">
+            </div>
+          </div>
+          <div class="form-row">
+            <label>Organisatsioon / klient</label>
+            <input type="text" id="p-org" placeholder="Ettevõtte nimi" oninput="saveProject()">
+          </div>
+          <div class="form-row">
+            <label>Teema lühikirjeldus / probleem</label>
+            <textarea id="p-problem" placeholder="Kirjelda lühidalt, millist probleemi lahendad ja miks see on oluline..." oninput="saveProject()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Eesmärgid</span></div>
+        <div class="card-body">
+          <div class="form-row">
+            <label>Töö peaeesmärk</label>
+            <textarea id="p-goal" placeholder="Mida soovid selle tööga saavutada?" oninput="saveProject()"></textarea>
+          </div>
+          <div class="form-row">
+            <label>Alaeesmärgid / ülesanded (üks real)</label>
+            <textarea id="p-tasks" placeholder="1. ..&#10;2. ..&#10;3. .." oninput="saveProject()" style="min-height:100px"></textarea>
+          </div>
+          <div class="form-row">
+            <label>Peamised kasutatavad tehnoloogiad ja töövahendid</label>
+            <input type="text" id="p-tech" placeholder="nt. Windows Server, Proxmox, Ansible, Zabbix..." oninput="saveProject()">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Tüüp ja osakutse</span></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Taotletav kutse</label>
+              <select id="p-kutse" onchange="saveProject()">
+                <option value="taiskutse">Täiskutse — IT-süsteemide nooremspetsialist, tase 4</option>
+                <option value="kasutajatoe">Osakutse — Kasutajatoe tehnik, tase 4</option>
+                <option value="it-tehnik">Osakutse — IT-tehnik, tase 4</option>
+                <option value="haldustehnik">Osakutse — IT-haldustehnik, tase 4</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Minimaalne tundide maht</label>
+              <div id="p-min-hours" style="padding:8px 0;font-family:var(--mono);font-size:14px;color:var(--accent2)">156 tundi</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>TI kasutamise kirjeldus (lisatakse sissejuhatusesse)</label>
+            <textarea id="p-ti" placeholder="Kirjelda kuidas ja millises ulatuses kasutasid tehisintellekti (nt. GitHub Copilot koodisoovitused, ChatGPT ideede genereerimine jne). Kui ei kasutanud, kirjuta 'Tehisintellekti ei kasutatud.'" oninput="saveProject()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-green" onclick="saveProjectAndShow()">💾 Salvesta ja näita armatuurlaual</button>
+    </div>
+
+    <!-- ══ STRUCTURE ══ -->
+    <div class="panel" id="panel-structure">
+      <div class="page-header">
+        <h1>🗂️ Töö struktuur</h1>
+        <p>Planeeri oma eksamitöö peatükid ja alapeatükid</p>
+      </div>
+
+      <div class="hint">
+        <strong>💡 Juhend:</strong> Eksamitöö peab sisaldama teoreetilist ja praktilist osa. Kohustuslikud osad: Tiitelleht, Autentsuse deklaratsioon, Sisukord, Sissejuhatus, Teoreetiline osa, Praktiline osa, Kokkuvõte, Allikad, Lisad, Summary. Maht: 20–30 lk (max 35 + lisad).
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Struktuurielemendid</span>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <button class="btn btn-ghost" onclick="addChapter()">+ Peatükk</button>
+            <button class="btn btn-ghost" onclick="addSubchapter()">+ Alapeatükk</button>
+            <button class="btn btn-blue" onclick="exportStructure()">⬇ Ekspordi</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="struct-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Eeldefineeritud struktuur</span></div>
+        <div class="card-body">
+          <p class="text2" style="margin-bottom:12px">Lae sisse soovituslik struktuur:</p>
+          <button class="btn btn-ghost" onclick="loadDefaultStructure()">📥 Lae vaikimisi struktuur</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ HOURS ══ -->
+    <div class="panel" id="panel-hours">
+      <div class="page-header">
+        <h1>⏱️ Tundide jälgija</h1>
+        <p>Jälgi oma töötunde — miinimumnõue on 156 tundi</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Tundide ülevaade</span></div>
+        <div class="card-body">
+          <div class="hours-ring-wrap">
+            <div class="hours-ring">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="10"/>
+                <circle id="hours-arc" cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="314" stroke-dashoffset="314" style="transition:stroke-dashoffset 0.5s"/>
+              </svg>
+              <div class="hours-ring-text">
+                <div class="hours-big" id="ring-hours">0</div>
+                <div class="hours-small">/ 156h</div>
+              </div>
+            </div>
+            <div class="hours-info">
+              <div class="hours-stat"><span class="hours-stat-label">Logitud tunnid</span><span class="hours-stat-val" id="h-logged">0h</span></div>
+              <div class="hours-stat"><span class="hours-stat-label">Puudu (min 156h)</span><span class="hours-stat-val" id="h-remaining">156h</span></div>
+              <div class="hours-stat"><span class="hours-stat-label">Teoreetiline osa</span><span class="hours-stat-val" id="h-theory">0h</span></div>
+              <div class="hours-stat"><span class="hours-stat-label">Praktiline osa</span><span class="hours-stat-val" id="h-practical">0h</span></div>
+            </div>
+          </div>
+          <hr class="divider">
+          <div class="progress-label">
+            <span>Edenemise %</span><span id="h-pct">0%</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="h-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Lisa töötunde</span></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Kuupäev</label>
+              <input type="text" id="h-date" placeholder="pp.kk.aaaa" id="h-date">
+            </div>
+            <div class="form-row">
+              <label>Tunnid</label>
+              <input type="number" id="h-hours" placeholder="nt. 4" min="0.5" max="24" step="0.5">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label>Osa</label>
+              <select id="h-type">
+                <option value="teoria">Teoreetiline osa</option>
+                <option value="praktiline">Praktiline osa</option>
+                <option value="muu">Muu (lugemine, planeerimine...)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Tegevuse kirjeldus</label>
+              <input type="text" id="h-desc" placeholder="nt. Serveri paigaldamine">
+            </div>
+          </div>
+          <button class="btn btn-green" onclick="addHours()">+ Lisa kirje</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Töötundide logi</span></div>
+        <div class="card-body" style="padding:0">
+          <table class="log-table">
+            <thead><tr><th>Kuupäev</th><th>Tunnid</th><th>Osa</th><th>Kirjeldus</th><th></th></tr></thead>
+            <tbody id="hours-log"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CONTENT CHECKLIST ══ -->
+    <div class="panel" id="panel-checklist">
+      <div class="page-header">
+        <h1>✅ Koostamise kontrollnimekiri</h1>
+        <p>Märgi täidetuks kõik kohustuslikud sisuelemendid</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Üldine sisu</span>
+          <span class="card-tag tag-blue" id="prog-general">0/0</span>
+        </div>
+        <div class="card-body">
+          <div class="checklist" id="cl-general"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Sissejuhatus</span>
+          <span class="card-tag tag-blue" id="prog-intro">0/0</span>
+        </div>
+        <div class="card-body">
+          <div class="checklist" id="cl-intro"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Teoreetiline osa</span>
+          <span class="card-tag tag-blue" id="prog-theory">0/0</span>
+        </div>
+        <div class="card-body">
+          <div class="checklist" id="cl-theory"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Praktiline osa</span>
+          <span class="card-tag tag-blue" id="prog-practical">0/0</span>
+        </div>
+        <div class="card-body">
+          <div class="checklist" id="cl-practical"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Kokkuvõte ja Summary</span>
+          <span class="card-tag tag-blue" id="prog-summary">0/0</span>
+        </div>
+        <div class="card-body">
+          <div class="checklist" id="cl-summary"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ FORMAT CHECKLIST ══ -->
+    <div class="panel" id="panel-format">
+      <div class="page-header">
+        <h1>📐 Vormistuse kontrollnimekiri</h1>
+        <p>VIKK õpilastööde juhendi nõuded — kontrolli kõiki punkte</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Dokumendi seadistus</span><span class="card-tag tag-yellow" id="prog-doc">0/0</span></div>
+        <div class="card-body"><div class="checklist" id="cl-doc"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Tiitelleht</span><span class="card-tag tag-yellow" id="prog-title">0/0</span></div>
+        <div class="card-body"><div class="checklist" id="cl-title"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Pealkirjad</span><span class="card-tag tag-yellow" id="prog-headings">0/0</span></div>
+        <div class="card-body"><div class="checklist" id="cl-headings"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Tekst ja stiil</span><span class="card-tag tag-yellow" id="prog-style">0/0</span></div>
+        <div class="card-body"><div class="checklist" id="cl-style"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Tabelid, joonised, koodiread</span><span class="card-tag tag-yellow" id="prog-tables">0/0</span></div>
+        <div class="card-body"><div class="checklist" id="cl-tables"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Viitamine ja allikad</span><span class="card-tag tag-yellow" id="prog-refs">0/0</span></div>
+        <div class="card-body"><div class="checklist" id="cl-refs"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Esitamine</span><span class="card-tag tag-yellow" id="prog-submit">0/0</span></div>
+        <div class="card-body"><div class="checklist" id="cl-submit"></div></div>
+      </div>
+    </div>
+
+    <!-- ══ SOURCES ══ -->
+    <div class="panel" id="panel-sources">
+      <div class="page-header">
+        <h1>📚 Allikate haldur</h1>
+        <p>Halda oma kasutatud allikaid — miinimum 5 asjakohast allikat (Wikipedia ja AI ei kehti)</p>
+      </div>
+
+      <div class="hint">
+        <strong>📖 APA formaat (VIKK nõue):</strong> Raamat: Perenimi, E. (aasta). <em>Pealkiri</em>. Koht, Kirjastus. &nbsp;|&nbsp; Internet: Perenimi, E. (aasta). <em>Pealkiri</em>. Loetud aadressil: URL [Kasutatud pp.kk.aaaa].
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Lisa uus allikas</span></div>
+        <div class="card-body">
+          <div class="form-row">
+            <label>Allika tüüp</label>
+            <select id="src-type" onchange="updateSourceForm()">
+              <option value="book">📗 Raamat</option>
+              <option value="article">📰 Artikkel (ajakiri/ajaleht)</option>
+              <option value="web">🌐 Internetiallikas</option>
+              <option value="manual">📄 Juhend / dokumentatsioon</option>
+            </select>
+          </div>
+          <div id="source-form"></div>
+          <button class="btn btn-green" onclick="addSource()">+ Lisa allikas</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Kasutatud allikad</span>
+          <span class="card-tag tag-green" id="src-count-tag">0 allikat</span>
+        </div>
+        <div class="card-body" id="sources-list">
+          <p class="text2">Allikaid pole veel lisatud.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Genereeritud allikate loetelu (APA)</span></div>
+        <div class="card-body">
+          <textarea class="note-area" id="apa-output" readonly placeholder="Allikaid pole veel lisatud..."></textarea>
+          <button class="btn btn-ghost" style="margin-top:8px" onclick="copyAPA()">📋 Kopeeri lõikelauale</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CRITERIA ══ -->
+    <div class="panel" id="panel-criteria">
+      <div class="page-header">
+        <h1>🎯 Hindamiskriteeriumid</h1>
+        <p>10 hindamiskriteeriumi — kõik peavad olema täidetud vähemalt minimaalsel tasemel</p>
+      </div>
+
+      <div class="warn">
+        <strong>⚠️ NB!</strong> Miinimumkriteeriumid on absoluutsed. Kui komisjon otsustab, et üks allikatest 5-st pole piisavalt asjakohane, siis kriteerium ei täitu ja eksam jääb sooritamata.
+      </div>
+
+      <div class="criteria-grid" id="criteria-list"></div>
+    </div>
+
+    <!-- ══ COMPETENCES ══ -->
+    <div class="panel" id="panel-competences">
+      <div class="page-header">
+        <h1>🧠 Erialased kompetentsid</h1>
+        <p>Märgi, milliseid kompetentse sinu eksamitöö demonstreerib</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Vali kaetud kompetentsid</span></div>
+        <div class="card-body">
+          <div class="comp-grid" id="comp-tags"></div>
+        </div>
+      </div>
+
+      <div class="card" id="comp-detail-card" style="display:none">
+        <div class="card-header"><span class="card-title" id="comp-detail-title">Kompetents</span></div>
+        <div class="card-body" id="comp-detail-body"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Üldoskused</span></div>
+        <div class="card-body">
+          <div class="checklist" id="cl-general-skills"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DEFENCE ══ -->
+    <div class="panel" id="panel-defence">
+      <div class="page-header">
+        <h1>🎤 Kaitsmise ettevalmistus</h1>
+        <p>Valmista ette kaitsekõne ja vasta retsensendi küsimustele</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Kaitsekõne struktuur</span></div>
+        <div class="card-body">
+          <div class="hint" style="margin-bottom:16px">
+            <strong>⏱️ Kõne pikkus:</strong> kokku 8 minutit (nt. 5 min kaitsekõne + 3 min praktiline demonstratsioon). Max 2 lehekülge 12-punktilises kirjas.
+          </div>
+          <div id="defence-sections"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Retsensendi küsimused</span></div>
+        <div class="card-body">
+          <p class="text2" style="margin-bottom:12px">Kirjuta üles eeldatavad küsimused ja valmista vastused ette:</p>
+          <div id="reviewer-questions"></div>
+          <button class="btn btn-ghost" onclick="addReviewerQ()" style="margin-top:8px">+ Lisa küsimus</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Komisjoni küsimuste ettevalmistus</span></div>
+        <div class="card-body">
+          <div class="checklist" id="cl-defence"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Esitlemise kontrollnimekiri</span></div>
+        <div class="card-body">
+          <div class="checklist" id="cl-presentation"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TIMELINE ══ -->
+    <div class="panel" id="panel-timeline">
+      <div class="page-header">
+        <h1>📅 Ametlik ajakava 2027/28</h1>
+        <p>VIKK eksamitöö ajakava tähtajad</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Tähtajad</span></div>
+        <div class="card-body">
+          <div class="timeline" id="full-timeline"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">Sinu isiklik ajakava</span></div>
+        <div class="card-body">
+          <p class="text2" style="margin-bottom:12px">Lisa oma plaanitavad verstapostid:</p>
+          <div id="personal-milestones"></div>
+          <div class="flex" style="margin-top:10px">
+            <input type="text" id="ms-date" placeholder="Kuupäev" style="max-width:130px">
+            <input type="text" id="ms-text" placeholder="Verstapost" style="flex:1">
+            <button class="btn btn-green" onclick="addMilestone()">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+// DATA
+// ──────────────────────────────────────────────
+let state = {
+  project: {},
+  hours: [],
+  checklist: {},
+  formatlist: {},
+  sources: [],
+  competences: [],
+  generalSkills: {},
+  criteria: {},
+  defenceSections: {},
+  reviewerQs: [],
+  structure: [],
+  milestones: [],
+  defenceChecks: {},
+  presentationChecks: {}
+};
+
+function save() {
+  try { localStorage.setItem('vikk_state', JSON.stringify(state)); } catch(e) {}
+}
+function load() {
+  try {
+    const s = localStorage.getItem('vikk_state');
+    if (s) state = Object.assign(state, JSON.parse(s));
+  } catch(e) {}
+}
+
+// ──────────────────────────────────────────────
+// NAV
+// ──────────────────────────────────────────────
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  const navs = document.querySelectorAll('.nav-item');
+  navs.forEach(n => { if (n.getAttribute('onclick')?.includes(`'${id}'`)) n.classList.add('active'); });
+  renderPanel(id);
+  if (window.innerWidth <= 700) document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ──────────────────────────────────────────────
+// CHECKLIST DATA
+// ──────────────────────────────────────────────
+const CONTENT_CHECKLISTS = {
+  general: [
+    { id: 'g1', text: 'Tiitelleht on lisatud', desc: 'Lisa 1 formaadis — õppeasutus, eriala, nimi, pealkiri, liik, juhendaja, koht ja aasta' },
+    { id: 'g2', text: 'Autentsuse kinnitamise leht on lisatud', desc: 'Digiallkirjastatud juhendaja(te) ja enda poolt' },
+    { id: 'g3', text: 'Sisukord on automaatselt genereeritud', desc: 'Word stiilide abil, mitte käsitsi kirjutatud' },
+    { id: 'g4', text: 'Mõistete ja lühendite loetelu (kui vajalik)', desc: 'Tähestikulises järjekorras koos selgitustega' },
+    { id: 'g5', text: 'Kasutatud allikate loetelu on olemas', desc: 'Vähemalt 5 asjakohast allikat, APA formaadis' },
+    { id: 'g6', text: 'Ingliskeelne summary on lisatud', desc: 'Kuni 1 lk, sisaldab sissejuhatust, eesmärke, tegevusi, tulemusi, kokkuvõtet' },
+    { id: 'g7', text: 'Lisad on vajadusel lisatud', desc: 'Iga lisa alustatakse uuelt lehelt, tekstis on viited' },
+    { id: 'g8', text: 'TI kasutamine on dokumenteeritud', desc: 'Sissejuhatuses või teises sobivas kohas selgelt märgitud' },
+  ],
+  intro: [
+    { id: 'i1', text: 'Teema valiku põhjendus on esitatud', desc: 'Sisuline argumentatsioon, mitte kellegi arvamusele viitamine' },
+    { id: 'i2', text: 'Töö eesmärk ja ülesanded on kirjeldatud', desc: 'Mida tahetakse saavutada' },
+    { id: 'i3', text: 'Peamised allikad on mainitud', desc: 'Milliseid allikaid kasutatakse ja miks' },
+    { id: 'i4', text: 'Töö ülesehitus on kirjeldatud', desc: 'Peatükkide sisu lühidalt' },
+    { id: 'i5', text: 'Probleem/vajadus on kirjeldatud', desc: 'Millist probleemi hakatakse lahendama' },
+    { id: 'i6', text: 'Sihtgrupp/klient on nimetatud', desc: 'Kellele on töö vajalik ja miks' },
+    { id: 'i7', text: 'Töö tulemus on kirjeldatud', desc: 'Mis on lõpptulemus — valmis lahendus või teenus' },
+    { id: 'i8', text: 'Pikkus ~1 lehekülg (max 10% töö mahust)', desc: 'Sissejuhatuses EI tohi olla tulemusi ja järeldusi' },
+  ],
+  theory: [
+    { id: 't1', text: 'Töö eesmärk ja teema olulisus on esitatud', desc: 'Põhjendus, miks teema on aktuaalne' },
+    { id: 't2', text: 'Tehniline ülesande kirjeldus (ülesande püstitus)', desc: 'Mis täpselt lahendatakse' },
+    { id: 't3', text: 'Tegevus- ja ajakava on koostatud', desc: 'Võimalusel ka eelarve' },
+    { id: 't4', text: 'Ülevaade kasutatud tehnoloogiatest ja vahenditest', desc: 'Miks just need valiti — põhjendus' },
+    { id: 't5', text: 'Alternatiivseid lahendusi on võrreldud', desc: 'Vähemalt 2 alternatiivi analüüsitud' },
+    { id: 't6', text: 'Ülevaade praktilise töö teostamisest', desc: 'Protsessi kirjeldus' },
+    { id: 't7', text: 'Tulemused on esitatud', desc: 'Eesmärgile vastavus, võrdlus plaaniga, kasutatavus, kvaliteet, jätkusuutlikkus' },
+    { id: 't8', text: 'Arendusettepanekud on esitatud', desc: 'Edasiarendamise võimalused' },
+    { id: 't9', text: 'Eneseanalüüs on lisatud', desc: 'Hindamisstandardi nõue' },
+    { id: 't10', text: 'Meeskonnatöö puhul: rollid ja ülesannete jaotus', desc: 'Kes tegi mida' },
+    { id: 't11', text: 'Erialane terminoloogia on kasutatud', desc: 'Ingliskeelsed terminid sulgudes kaldkirjas' },
+    { id: 't12', text: 'Küberturvalisus on läbivalt arvestatud', desc: 'Infoturbe aspektid kajastuvad töös' },
+  ],
+  practical: [
+    { id: 'p1', text: 'Lahendus on testitud ja töötav', desc: 'Testimise tulemused on dokumenteeritud' },
+    { id: 'p2', text: 'Testiplaan on koostatud', desc: 'Testimise korratavuse tagamiseks' },
+    { id: 'p3', text: 'Testimise tulemused on dokumenteeritud', desc: 'Testid, vigade kirjeldus, lahendused' },
+    { id: 'p4', text: 'Kasutatavad töövahendid on põhjendatud', desc: 'Miks just need töövahendid' },
+    { id: 'p5', text: 'Tegevused on dokumenteeritud', desc: 'Samm-sammuline kirjeldus' },
+    { id: 'p6', text: 'Praktiline lahendus vastab parimatele praktikatele', desc: 'Kaasaegsed meetodid, infoturve' },
+    { id: 'p7', text: 'Koodiread on teisest tekstist selgelt eristuvad', desc: 'Font Courier New või Consolas' },
+    { id: 'p8', text: 'Lahendus on demonstreeritav', desc: 'Komisjonile saab näidata töötavat lahendust' },
+  ],
+  summary: [
+    { id: 's1', text: 'Kokkuvõte sisaldab peamisi tulemusi', desc: 'Ei tohi olla uut infot' },
+    { id: 's2', text: 'Kokkuvõte on maksimaalselt 1 lk', desc: 'Lühike ja sisutihe' },
+    { id: 's3', text: 'Sissejuhatus + kokkuvõte annavad töö tervikpildi', desc: 'Lugeja saab aru eesmärgist ja tulemustest ilma töö lugemiseta' },
+    { id: 's4', text: 'Summary sisaldab kõiki töö osi', desc: 'Sissejuhatus, eesmärgid, tegevused, tulemused, kokkuvõte — kõik lühidalt' },
+    { id: 's5', text: 'Summary EI ole eestikeelse kokkuvõtte otsetõlge', desc: 'Eraldi kirjutatud ingliskeelne tekst' },
+  ]
+};
+
+const FORMAT_CHECKLISTS = {
+  doc: [
+    { id: 'fd1', text: 'Dokument on MS Word doc/docx formaadis', desc: 'Lõplik versioon salvestatakse PDF-ina' },
+    { id: 'fd2', text: 'Kirjatüüp on Times New Roman, 12pt', desc: 'Kogu põhitekst' },
+    { id: 'fd3', text: 'Reavahe on 1,5', desc: 'Kogu tekst' },
+    { id: 'fd4', text: 'Tekst on rööpjoondusega', desc: 'Vasak- ja parempoolne serv joondatud' },
+    { id: 'fd5', text: 'Veerised: vasak 3cm, parem 1,5cm, üles/alla 2,5cm', desc: 'Köitmisvaru vasakul' },
+    { id: 'fd6', text: 'Leheküljenumber on lehe allserva keskel', desc: 'Alates tiitellehest, tiitellehel ei kuvata' },
+    { id: 'fd7', text: 'Kõik iseseisvad osad algavad uuelt lehelt', desc: 'Sisukord, sissejuhatus, peatükid, kokkuvõte, allikad' },
+    { id: 'fd8', text: 'Maht 20-30 lk (max 35 + lisad)', desc: 'Kontrollitud lehekülgede arv' },
+  ],
+  title: [
+    { id: 'ft1', text: 'Õppeasutuse nimetus on keskel (VIKK)', desc: 'Viljandi Kutseõppekeskus' },
+    { id: 'ft2', text: 'Eriala nimetus on keskel', desc: 'IT-süsteemide nooremspetsialist' },
+    { id: 'ft3', text: 'Autori nimi on 2/3 kõrgusel, paksult, keskel', desc: 'Eesnimi Perenimi' },
+    { id: 'ft4', text: 'Pealkiri on suurtähtedes, paksult, keskel', desc: '16pt kirja suurus' },
+    { id: 'ft5', text: 'Töö liik on märgitud (Eksamitöö)', desc: 'Joondatud keskele' },
+    { id: 'ft6', text: 'Juhendaja nimi on paremale joondatud', desc: 'Juhendaja: Eesnimi Perenimi' },
+    { id: 'ft7', text: 'Koht ja aasta ilma komata (Vana-Võidu 2028)', desc: 'Joondatud keskel' },
+  ],
+  headings: [
+    { id: 'fh1', text: 'Peatüki pealkiri: 16pt, paksult, SUURTÄHED, vasakule', desc: 'Numereeritud araabia numbritega (1., 2.)' },
+    { id: 'fh2', text: 'Alapeatüki pealkiri: 14pt, paksult, kaldkirjas, esisuurtäht, vasakule', desc: 'Numereeritud (1.1., 1.2.)' },
+    { id: 'fh3', text: 'Sisukord on automaatselt loodud (Wordi stiilid)', desc: 'Mitte käsitsi trükitud' },
+    { id: 'fh4', text: 'Pealkirjades ei ole sõnapoolitusi ega lühendeid', desc: 'Ja pealkirjade lõpus pole punkti' },
+    { id: 'fh5', text: 'Sissejuhatus, Kokkuvõte, Allikad — 1. astme pealkiri, numereerimata', desc: 'Summary ja Lisad samuti' },
+    { id: 'fh6', text: 'Pealkirjade ees ja järel on üks tühi rida', desc: 'Eelnev ja järgnev tekst' },
+  ],
+  style: [
+    { id: 'fs1', text: 'Korrektne kirjakeel, ei ole kõnekeelt ega slängi', desc: 'Töö on kirjavigadeta' },
+    { id: 'fs2', text: 'Tekst on kirjutatud mina-vormis', desc: '"Mina seadistasin...", "Töös kasutan..."' },
+    { id: 'fs3', text: 'Kõneviis ja -vorm on ühtne kogu töös', desc: 'Ei vaheta olevikust minevikku juhuslikult' },
+    { id: 'fs4', text: 'Lühendeid on kasutatud minimaalselt ja õigesti', desc: 'Uued lühendid defineeritud esmakordsel kasutamisel' },
+    { id: 'fs5', text: 'Võõrkeelsed terminid on kaldkirjas', desc: 'Ingliskeelsed erialaterminid sulgudes kaldkirjas' },
+    { id: 'fs6', text: 'Ühekohalised arvud on sõnadega kirjutatud', desc: 'Va mõõtühikute ja % puhul' },
+  ],
+  tables: [
+    { id: 'ftb1', text: 'Tabelid on nummerdatud araabia numbritega', desc: '"Tabel 1. Pealkiri" — tabeli kohal vasakul' },
+    { id: 'ftb2', text: 'Joonised on nummerdatud araabia numbritega', desc: '"Joonis 1. Pealkiri" — joonise all vasakul' },
+    { id: 'ftb3', text: 'Kõigile tabelitele/joonistele on tekstis viidatud', desc: 'Otsene ("Järgnev tabel...") või kaudne ("vt Tabel 1")' },
+    { id: 'ftb4', text: 'Laenatud tabelid/joonised on allikale viidatud', desc: 'Kui pole autori enda looming' },
+    { id: 'ftb5', text: 'Koodiread on Courier New või Consolas fondis', desc: 'Selgelt eristuv muust tekstist' },
+    { id: 'ftb6', text: 'Suured tabelid/joonised on lisades', desc: 'Lühikesed töö sees' },
+  ],
+  refs: [
+    { id: 'fr1', text: 'Kõigile allikatele on tekstis viidatud', desc: 'Tekstisisene viide: (Autor, aasta, lk)' },
+    { id: 'fr2', text: 'Kõik viidatud allikad on loetelus', desc: 'Allikate loetelu = viidatud allikad' },
+    { id: 'fr3', text: 'Allikad on APA formaadis ja tähestikulises järjekorras', desc: 'Perenimi, E. (aasta). Pealkiri...' },
+    { id: 'fr4', text: 'Tsitaadid on jutumärkides ja kaldkirjas', desc: 'Kohe pärast: (Autor, aasta, lk nr)' },
+    { id: 'fr5', text: 'Internetiallikatel on kasutamiskuupäev', desc: '[Kasutatud pp.kk.aaaa]' },
+    { id: 'fr6', text: 'Wikipedia ega AI ei ole kasutatud allikana', desc: 'Kasuta esmast allikat' },
+    { id: 'fr7', text: 'Vähemalt 5 asjakohast allikat', desc: 'Arvuti ja IT valdkonnaga seotud' },
+  ],
+  submit: [
+    { id: 'fsub1', text: 'Eksamitöö on digiallkirjastatud (.digidoc)', desc: 'Juhendaja ja eksamitöö koostaja allkirjad' },
+    { id: 'fsub2', text: 'Elektrooniline versioon on PDF (.pdf)', desc: 'Ainult PDF, mitte docx' },
+    { id: 'fsub3', text: 'Praktiline osa on koos saadetud (.zip)', desc: 'Kui võimalik' },
+    { id: 'fsub4', text: 'Töö on saadetud priit.paap@vikk.ee', desc: 'Tähtaeg: 30.04.2026' },
+    { id: 'fsub5', text: 'Töö on retsenseeritud eriala spetsialisti poolt', desc: 'Enne esitlemist' },
+  ]
+};
+
+const CRITERIA = [
+  { num: 1, color: 'blue', title: 'Vastavus teemale ja erialale', min: 'Töö peab olema seotud arvutisüsteemide ja -taristu haldamisega', comps: ['B.3.1'] },
+  { num: 2, color: 'green', title: 'Praktiline kasutatavus', min: 'Konkreetse sihtgrupi või kliendi olemasolu, töö baseerub reaalsel vajadusel', comps: ['B.3.1','B.3.8','B.3.10'] },
+  { num: 3, color: 'yellow', title: 'Töö maht, töövahendid ja -võtted', min: 'Maht vähemalt 156 tundi, teostatud sobivate vahendite ja töövõtetega', comps: ['B.3.1','B.3.7'] },
+  { num: 4, color: 'orange', title: 'Teoreetilise osa sisu ja vormistus', min: 'Loogilise struktuuriga, töö osad ja vormistus vastavad min nõuetele', comps: ['B.3.4'] },
+  { num: 5, color: 'purple', title: 'Erialane terminoloogia ja keelekasutus', min: 'Arusaadav erialane terminoloogia, dokumenteerimine vastab min nõuetele', comps: ['B.3.4'] },
+  { num: 6, color: 'blue', title: 'Kasutatud allikate loetelu', min: 'Vähemalt 5 asjakohast allikat. Wikipedia ega AI ei ole asjakohane allikas', comps: ['B.3.4'] },
+  { num: 7, color: 'green', title: 'Praktilise lahenduse kvaliteet', min: 'Lahendust on demonstreeritud, osaliselt testitud, üldjoontes vastab parimatele praktikatele', comps: ['B.3.3','B.3.7','B.3.12'] },
+  { num: 8, color: 'yellow', title: 'Jätkusuutlikkus ja edasiarendus', min: 'Selgitatud vastavust kaasaegsetele tehnoloogiatele, esitatud arendusvõimalused', comps: ['B.3.5','B.3.6'] },
+  { num: 9, color: 'orange', title: 'Retsensendi arvamus', min: 'Retsensent peab olema eriala spetsialist', comps: ['Üldoskused'] },
+  { num: 10, color: 'red', title: 'Töö kaitsmine', min: 'Oskab selgitada lahendust ja selle väljatöötamist, vastab enamikule küsimustele rahuldavalt', comps: ['Üldoskused'] },
+];
+
+const COMPETENCES = {
+  'B.3.1': { title: 'IT-taristu arendamine', indicators: ['annab sisendi võtmekasutajate määratlemisele','osaleb lahenduse kavandamisel, järgides parimaid praktikaid','valib sobivad tehnilised võimalused','hindab ressursivajadust','selgitab lahenduse väljatöötamist tellijale'] },
+  'B.3.2': { title: 'Süsteemide haldamine ja lahenduse paigaldamine', indicators: ['määrab riistvara/tarkvara kokkusobivuse','paigaldab süsteeme juhendite järgi','paigaldab tarkvara automaatvahenditega','teostab rutiinseid hooldustegevusi','jälgib süsteemide töövõimet (KPI)','tagab talitluspidevuse ja varundab'] },
+  'B.3.3': { title: 'Testimine', indicators: ['koostab testiplaani','koostab testi, kasutades automatiseerimist','dokumenteerib tulemused','esitleb tulemusi ja annab sisendi parendusteks'] },
+  'B.3.4': { title: 'Dokumentatsiooni koostamine', indicators: ['dokumenteerib tehtud töö ja tulemuse','koostab ja ajakohastab juhendeid','kasutab asjakohaseid dokumentatsioonivahendeid'] },
+  'B.3.5': { title: 'Kasutajatugi', indicators: ['registreerib kasutaja pöördumised','suhtleb kasutajaga klienditeeninduse head tava järgides','selgitab välja intsidendiga seotud asjaolud'] },
+  'B.3.6': { title: 'Muudatuste tugi', indicators: ['järgib muudatuste halduse protsessi','annab sisendi muudatuse taotluseks','teostab muudatusi plaani järgi','teavitab huvitatud osapooli'] },
+  'B.3.7': { title: 'Teenuse osutamine', indicators: ['rakendab SLA põhimõtteid','jälgib jõudluse ja töökindluse andmeid','registreerib SLA kõrvalekalded','teeb parendusettepanekuid'] },
+  'B.3.8': { title: 'Probleemihaldus', indicators: ['tuvastab probleemi korduvate intsidentide põhjal','registreerib probleemi','tuvastab juurpõhjuse','otsib lahendusi juurpõhjuse kõrvaldamiseks','teavitab seotud osapooli'] },
+  'B.3.9': { title: 'Juhendamine ja personali arendus', indicators: ['juhendab kasutajaid tarkvara/seadmete kasutamisel','hindab enda kompetentse eneseanalüüsi abil'] },
+  'B.3.10': { title: 'Suhted tarnijate ja klientidega', indicators: ['hindab sisseostetud teenuste vastavust SLA-le','koostab tehnilise kirjelduse toodete/teenuste sisseostmiseks','järgib klienditeeninduse head tava'] },
+  'B.3.11': { title: 'Projekti ja riski haldamine', indicators: ['osaleb projektirühmas meeskonnaliikmena','hindab eesmärkide realistlikkust','hindab oma tööosise ajalist mahtu','teavitab projekti juhti mõjutavatest asjaoludest','hindab riske ja teeb ettepanekuid maandamiseks'] },
+  'B.3.12': { title: 'Infoturbe haldamine', indicators: ['järgib infoturbepoliitikat ja küberhügieeni','tunneb ära infoturbe intsidendi','rakendab asjakohaseid tehnilisi turvameetmeid','hindab turvapoliitika kooskõla standarditega'] },
+};
+
+const GENERAL_SKILLS = [
+  { id: 'gs1', text: 'Järgin kutse-eetikat ja organisatsiooni väärtusi' },
+  { id: 'gs2', text: 'Käitun keskkonnateadlikult, arvestan energiasäästu' },
+  { id: 'gs3', text: 'Suhtun kolleegidesse lugupidavalt' },
+  { id: 'gs4', text: 'Valdab eesti keelt ja üht võõrkeelt (tase B1+)' },
+  { id: 'gs5', text: 'Hindan oma kompetentside piire ja teavitan vajadusel' },
+];
+
+const TIMELINE_ITEMS = [
+  { date: '14.12.2025', title: 'Eksamitöö kavand valmis', desc: 'Saadetud koolipoolsele juhendajale, praktikapoolsele juhendajale ja osakonnajuhile', key: 'tl1' },
+  { date: '17.03.2026', title: 'Eelkaitsmine', desc: 'Eksamitöö peab olema valmis. Esimene versioon kaitsekõnest koos esitlusega. Toimub koos praktika kaitsmisega.', key: 'tl2' },
+  { date: '05.04.2026', title: 'Eksamitöö teema kinnitamine', desc: 'Käskkirjaga ja registreeritud õppeinfosüsteemis Tahvel. Pärast seda teemat ei muuda!', key: 'tl3' },
+  { date: '19.04.2026', title: 'Töö juhendajale ülevaatamiseks', desc: 'Saadetud juhendajale viimaste soovituste saamiseks', key: 'tl4' },
+  { date: '30.04.2026', title: '⚠️ Eksamitöö esitamine (viimane päev)', desc: 'Digiallkirjastatud PDF + .digidoc + praktiline osa .zip. Saata: priit.paap@vikk.ee', key: 'tl5' },
+  { date: '03.06.2026', title: '🎓 Eksamitöö kaitsmine', desc: 'Kaitsekõne 8 minutit. Riietus korrektne. Komisjon hindab 10 kriteeriumi alusel.', key: 'tl6' },
+];
+
+const DEFENCE_SECTIONS = [
+  { id: 'ds1', title: '1. Pöördumine', placeholder: 'Austatud eksamitööde kaitsmise komisjoni esimees, liikmed, juhendaja, retsensent, kaasõpilased...' },
+  { id: 'ds2', title: '2. Enese tutvustamine', placeholder: 'Mina olen [Eesnimi Perenimi], IT-süsteemide nooremspetsialisti eriala 3. kursuse õpilane...' },
+  { id: 'ds3', title: '3. Töö teema', placeholder: 'Minu eksamitöö teema on ...' },
+  { id: 'ds4', title: '4. Eesmärk ja põhiprobleem', placeholder: 'Töö eesmärk oli ... Lahendasin probleemi ... Teostatud ülesanded: ...' },
+  { id: 'ds5', title: '5. Peamised tulemused', placeholder: 'Kuidas sai tehtud? Mis tulemused saadud? Probleemid ja lahendused? Lahendamata jäänud asjakohased küsimused?' },
+  { id: 'ds6', title: '6. Kokkuvõte ja edasiarendus', placeholder: 'Kokkuvõttes ... Edasiarenduse võimalused on ...' },
+  { id: 'ds7', title: '7. Lõpetus', placeholder: 'Tänan oma juhendajat [nimi] ja retsensenti [nimi] nende toetuse eest. Aitäh kuulamast!' },
+];
+
+const DEFENCE_CHECKS = [
+  { id: 'dc1', text: 'Kõne on kirjalikult vormistatud (paberkandjal, max 2 lk)', desc: 'Tuttav tekstiga nii, et ei loe sõna-sõnalt maha' },
+  { id: 'dc2', text: 'Kõne pikkus on 8 minutit (harjutatud)', desc: '5 min kaitsekõne + 3 min praktiline demonstratsioon' },
+  { id: 'dc3', text: 'PowerPoint esitlus on valmis', desc: 'Näitlikustab kaitsekõnet' },
+  { id: 'dc4', text: 'Kõnet on mitmel korral harjutatud', desc: 'Peal peetud nii nagu päriselt esineksid' },
+  { id: 'dc5', text: 'Tead vastata retsensendi küsimustele', desc: 'Retsensiooni tekst on eelnevalt käes' },
+  { id: 'dc6', text: 'Oled valmis komisjoni küsimusteks', desc: 'Tunned töö sisu põhjalikult' },
+];
+
+const PRESENTATION_CHECKS = [
+  { id: 'pc1', text: 'Riietus on korrektne (ülikond/kostüüm)', desc: 'Formaalne esinemine' },
+  { id: 'pc2', text: 'Kõne tekst on kõval alusel (A5 paber, kaaned)', desc: 'Mitte lahtised A4 lehed ega telefon' },
+  { id: 'pc3', text: 'Näitab tahvlile pliiatsiga, mitte sõrmega', desc: '' },
+  { id: 'pc4', text: 'Seisab näoga kuulajate poole', desc: 'Ei vaata üle õla esitluse poole' },
+  { id: 'pc5', text: 'Kõne tekst ei ole telefonis', desc: 'Kasuta paberit' },
+];
+
+// ──────────────────────────────────────────────
+// RENDER HELPERS
+// ──────────────────────────────────────────────
+function makeChecklist(containerId, items, stateKey, progId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+  if (!state[stateKey]) state[stateKey] = {};
+  let done = 0;
+  items.forEach(item => {
+    const checked = state[stateKey][item.id] || false;
+    if (checked) done++;
+    const div = document.createElement('div');
+    div.className = 'check-item' + (checked ? ' checked' : '');
+    div.innerHTML = `
+      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${stateKey}','${item.id}','${containerId}','${progId}',this)">
+      <div>
+        <div class="check-label">${item.text}</div>
+        ${item.desc ? `<div class="check-desc">${item.desc}</div>` : ''}
+      </div>`;
+    container.appendChild(div);
+  });
+  updateProg(progId, done, items.length);
+}
+
+function toggleCheck(stateKey, itemId, containerId, progId, cb) {
+  if (!state[stateKey]) state[stateKey] = {};
+  state[stateKey][itemId] = cb.checked;
+  save();
+  const item = cb.closest('.check-item');
+  item.classList.toggle('checked', cb.checked);
+  item.querySelector('.check-label').parentElement.previousElementSibling.checked = cb.checked;
+  // recount
+  const container = document.getElementById(containerId);
+  const checks = container.querySelectorAll('input[type=checkbox]');
+  let done = 0;
+  checks.forEach(c => { if (c.checked) done++; });
+  updateProg(progId, done, checks.length);
+  updateGlobalStats();
+}
+
+function updateProg(id, done, total) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = `${done}/${total}`;
+  el.className = 'card-tag ' + (done === total ? 'tag-green' : done > 0 ? 'tag-yellow' : 'tag-blue');
+}
+
+// ──────────────────────────────────────────────
+// PANEL RENDERERS
+// ──────────────────────────────────────────────
+function renderPanel(id) {
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'checklist') renderChecklist();
+  if (id === 'format') renderFormat();
+  if (id === 'criteria') renderCriteria();
+  if (id === 'competences') renderCompetences();
+  if (id === 'hours') renderHours();
+  if (id === 'timeline') renderTimeline();
+  if (id === 'defence') renderDefence();
+  if (id === 'structure') renderStructure();
+  if (id === 'sources') renderSources();
+  if (id === 'project') renderProject();
+}
+
+function renderDashboard() {
+  // Project card
+  const p = state.project;
+  const body = document.getElementById('dash-project-body');
+  if (p.title) {
+    body.innerHTML = `
+      <div class="form-grid">
+        <div><div class="text2" style="margin-bottom:3px">Pealkiri</div><strong>${p.title}</strong></div>
+        <div><div class="text2" style="margin-bottom:3px">Autor</div><strong>${p.name||'–'}</strong></div>
+        <div><div class="text2" style="margin-bottom:3px">Juhendaja</div>${p.supervisor||'–'}</div>
+        <div><div class="text2" style="margin-bottom:3px">Organisatsioon</div>${p.org||'–'}</div>
+      </div>
+      ${p.problem ? `<div class="text2" style="margin-top:10px">${p.problem}</div>` : ''}`;
+  }
+  // Timeline preview
+  const tlEl = document.getElementById('dash-timeline');
+  tlEl.innerHTML = '';
+  const today = new Date();
+  const upcoming = TIMELINE_ITEMS.filter(t => {
+    const [d, m, y] = t.date.split('.').map(Number);
+    return new Date(y, m-1, d) >= today;
+  }).slice(0, 3);
+  if (!upcoming.length) {
+    tlEl.innerHTML = '<p class="text2">Kõik tähtajad on möödunud.</p>';
+    return;
+  }
+  upcoming.forEach((t, i) => {
+    const [d, m, y] = t.date.split('.').map(Number);
+    const dt = new Date(y, m-1, d);
+    const diff = Math.ceil((dt - today) / 86400000);
+    const cls = diff <= 14 ? 'active' : '';
+    tlEl.innerHTML += `<div class="tl-item">
+      <div class="tl-left"><div class="tl-dot ${cls}"></div>${i < upcoming.length-1 ? '<div class="tl-line"></div>' : ''}</div>
+      <div class="tl-content">
+        <div class="tl-date">${t.date} ${diff > 0 ? `<span class="badge badge-${diff<=14?'red':'gray'}">${diff}p</span>` : ''}</div>
+        <div class="tl-title">${t.title}</div>
+        <div class="tl-desc">${t.desc.substring(0, 80)}...</div>
+      </div></div>`;
+  });
+  // Criteria preview
+  const cEl = document.getElementById('dash-criteria');
+  cEl.innerHTML = '';
+  CRITERIA.forEach(c => {
+    const status = state.criteria?.[`c${c.num}`];
+    const dot = status === 'done' ? 'var(--accent2)' : status === 'partial' ? 'var(--yellow)' : 'var(--text3)';
+    cEl.innerHTML += `<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)">
+      <div style="width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0"></div>
+      <span style="font-size:12px;flex:1">${c.num}. ${c.title}</span>
+      <span class="badge badge-${status==='done'?'green':status==='partial'?'yellow':'gray'}">${status==='done'?'✓ täidetud':status==='partial'?'osaliselt':'hindamata'}</span>
+    </div>`;
+  });
+  updateGlobalStats();
+}
+
+function renderChecklist() {
+  makeChecklist('cl-general', CONTENT_CHECKLISTS.general, 'checklist_gen', 'prog-general');
+  makeChecklist('cl-intro', CONTENT_CHECKLISTS.intro, 'checklist_intro', 'prog-intro');
+  makeChecklist('cl-theory', CONTENT_CHECKLISTS.theory, 'checklist_theory', 'prog-theory');
+  makeChecklist('cl-practical', CONTENT_CHECKLISTS.practical, 'checklist_practical', 'prog-practical');
+  makeChecklist('cl-summary', CONTENT_CHECKLISTS.summary, 'checklist_summary', 'prog-summary');
+  updateBadge('badge-checklist', ['checklist_gen','checklist_intro','checklist_theory','checklist_practical','checklist_summary'],
+    [...CONTENT_CHECKLISTS.general,...CONTENT_CHECKLISTS.intro,...CONTENT_CHECKLISTS.theory,...CONTENT_CHECKLISTS.practical,...CONTENT_CHECKLISTS.summary]);
+}
+
+function renderFormat() {
+  makeChecklist('cl-doc', FORMAT_CHECKLISTS.doc, 'format_doc', 'prog-doc');
+  makeChecklist('cl-title', FORMAT_CHECKLISTS.title, 'format_title', 'prog-title');
+  makeChecklist('cl-headings', FORMAT_CHECKLISTS.headings, 'format_headings', 'prog-headings');
+  makeChecklist('cl-style', FORMAT_CHECKLISTS.style, 'format_style', 'prog-style');
+  makeChecklist('cl-tables', FORMAT_CHECKLISTS.tables, 'format_tables', 'prog-tables');
+  makeChecklist('cl-refs', FORMAT_CHECKLISTS.refs, 'format_refs', 'prog-refs');
+  makeChecklist('cl-submit', FORMAT_CHECKLISTS.submit, 'format_submit', 'prog-submit');
+  updateBadge('badge-format', ['format_doc','format_title','format_headings','format_style','format_tables','format_refs','format_submit'],
+    [...FORMAT_CHECKLISTS.doc,...FORMAT_CHECKLISTS.title,...FORMAT_CHECKLISTS.headings,...FORMAT_CHECKLISTS.style,...FORMAT_CHECKLISTS.tables,...FORMAT_CHECKLISTS.refs,...FORMAT_CHECKLISTS.submit]);
+}
+
+function updateBadge(badgeId, keys, allItems) {
+  let done = 0;
+  keys.forEach(k => {
+    const s = state[k] || {};
+    done += Object.values(s).filter(Boolean).length;
+  });
+  const badge = document.getElementById(badgeId);
+  if (!badge) return;
+  badge.textContent = `${done}/${allItems.length}`;
+  badge.className = 'nav-badge ' + (done === allItems.length ? 'done' : '');
+}
+
+function renderCriteria() {
+  const el = document.getElementById('criteria-list');
+  el.innerHTML = '';
+  CRITERIA.forEach(c => {
+    if (!state.criteria) state.criteria = {};
+    const val = state.criteria[`c${c.num}`] || '';
+    el.innerHTML += `<div class="criteria-item">
+      <div class="criteria-num tag-${c.color}">${c.num}</div>
+      <div class="criteria-body">
+        <div class="criteria-title">${c.title}</div>
+        <div class="criteria-min">Miinimum: ${c.min}</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:10px">
+          <span class="text2" style="font-size:11px">Minu staatus:</span>
+          <select style="font-size:12px;padding:4px 8px;max-width:200px" onchange="setCriteriaStatus('c${c.num}',this.value)">
+            <option value="">-- hindamata --</option>
+            <option value="done" ${val==='done'?'selected':''}>✅ Täidetud</option>
+            <option value="partial" ${val==='partial'?'selected':''}>🔶 Osaliselt täidetud</option>
+            <option value="no" ${val==='no'?'selected':''}>❌ Ei ole täidetud</option>
+          </select>
+        </div>
+        <div class="criteria-min" style="margin-top:6px">Kompetentsid: ${c.comps.join(', ')}</div>
+      </div>
+    </div>`;
+  });
+}
+
+function setCriteriaStatus(key, val) {
+  if (!state.criteria) state.criteria = {};
+  state.criteria[key] = val;
+  save();
+}
+
+function renderCompetences() {
+  const el = document.getElementById('comp-tags');
+  el.innerHTML = '';
+  if (!state.competences) state.competences = [];
+  Object.entries(COMPETENCES).forEach(([code, comp]) => {
+    const sel = state.competences.includes(code);
+    const tag = document.createElement('div');
+    tag.className = 'comp-tag' + (sel ? ' selected' : '');
+    tag.textContent = `${code} ${comp.title}`;
+    tag.onclick = () => toggleComp(code, tag);
+    el.appendChild(tag);
+  });
+  makeChecklist('cl-general-skills', GENERAL_SKILLS, 'generalSkills', null);
+}
+
+function toggleComp(code, el) {
+  if (!state.competences) state.competences = [];
+  const idx = state.competences.indexOf(code);
+  if (idx > -1) { state.competences.splice(idx, 1); el.classList.remove('selected'); }
+  else { state.competences.push(code); el.classList.add('selected'); }
+  // Show detail
+  const comp = COMPETENCES[code];
+  const card = document.getElementById('comp-detail-card');
+  document.getElementById('comp-detail-title').textContent = `${code} — ${comp.title}`;
+  document.getElementById('comp-detail-body').innerHTML = '<ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px">' +
+    comp.indicators.map(i => `<li style="font-size:13px;color:var(--text2)">${i}</li>`).join('') + '</ul>';
+  card.style.display = 'block';
+  save();
+}
+
+function renderHours() {
+  const logs = state.hours || [];
+  const total = logs.reduce((s, h) => s + h.hours, 0);
+  const theory = logs.filter(h => h.type === 'teoria').reduce((s, h) => s + h.hours, 0);
+  const practical = logs.filter(h => h.type === 'praktiline').reduce((s, h) => s + h.hours, 0);
+  const pct = Math.min(100, Math.round(total / 156 * 100));
+  document.getElementById('ring-hours').textContent = total;
+  document.getElementById('h-logged').textContent = total + 'h';
+  document.getElementById('h-remaining').textContent = Math.max(0, 156 - total) + 'h';
+  document.getElementById('h-theory').textContent = theory + 'h';
+  document.getElementById('h-practical').textContent = practical + 'h';
+  document.getElementById('h-pct').textContent = pct + '%';
+  document.getElementById('h-bar').style.width = pct + '%';
+  const circumference = 314;
+  const offset = circumference - (pct / 100) * circumference;
+  document.getElementById('hours-arc').style.strokeDashoffset = offset;
+  // Table
+  const tbody = document.getElementById('hours-log');
+  tbody.innerHTML = logs.length ? logs.map((h, i) => `<tr>
+    <td class="mono">${h.date}</td>
+    <td class="mono">${h.hours}h</td>
+    <td><span class="badge badge-${h.type==='teoria'?'blue':h.type==='praktiline'?'green':'gray'}">${h.type==='teoria'?'Teoreetiline':h.type==='praktiline'?'Praktiline':'Muu'}</span></td>
+    <td>${h.desc}</td>
+    <td><button class="delete-btn" onclick="deleteHour(${i})">✕</button></td>
+  </tr>`).join('') : '<tr><td colspan="5" style="color:var(--text3);text-align:center;padding:20px">Tunde pole logitud</td></tr>';
+  // today default
+  if (!document.getElementById('h-date').value) {
+    const now = new Date();
+    document.getElementById('h-date').value = now.toLocaleDateString('et-EE');
+  }
+  updateGlobalStats();
+}
+
+function addHours() {
+  const date = document.getElementById('h-date').value.trim();
+  const hours = parseFloat(document.getElementById('h-hours').value);
+  const type = document.getElementById('h-type').value;
+  const desc = document.getElementById('h-desc').value.trim();
+  if (!date || !hours || !desc) { alert('Täida kõik väljad!'); return; }
+  if (!state.hours) state.hours = [];
+  state.hours.push({ date, hours, type, desc });
+  save();
+  document.getElementById('h-hours').value = '';
+  document.getElementById('h-desc').value = '';
+  renderHours();
+}
+
+function deleteHour(i) {
+  state.hours.splice(i, 1);
+  save();
+  renderHours();
+}
+
+function renderTimeline() {
+  const el = document.getElementById('full-timeline');
+  const today = new Date();
+  el.innerHTML = TIMELINE_ITEMS.map((t, i) => {
+    const [d, m, y] = t.date.split('.').map(Number);
+    const dt = new Date(y, m-1, d);
+    const done = dt < today;
+    const active = !done && i === TIMELINE_ITEMS.findIndex(tt => {
+      const [dd, mm, yy] = tt.date.split('.').map(Number);
+      return new Date(yy, mm-1, dd) >= today;
+    });
+    return `<div class="tl-item">
+      <div class="tl-left">
+        <div class="tl-dot ${done ? 'done' : active ? 'active' : ''}"></div>
+        ${i < TIMELINE_ITEMS.length-1 ? '<div class="tl-line"></div>' : ''}
+      </div>
+      <div class="tl-content">
+        <div class="tl-date mono">${t.date}</div>
+        <div class="tl-title">${t.title}</div>
+        <div class="tl-desc">${t.desc}</div>
+      </div>
+    </div>`;
+  }).join('');
+  // Personal milestones
+  const mEl = document.getElementById('personal-milestones');
+  mEl.innerHTML = '';
+  (state.milestones || []).forEach((m, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)';
+    div.innerHTML = `<span class="mono" style="font-size:12px;color:var(--text2);width:100px">${m.date}</span>
+      <span style="flex:1;font-size:13px">${m.text}</span>
+      <button class="delete-btn" onclick="deleteMilestone(${i})">✕</button>`;
+    mEl.appendChild(div);
+  });
+}
+
+function addMilestone() {
+  const date = document.getElementById('ms-date').value.trim();
+  const text = document.getElementById('ms-text').value.trim();
+  if (!date || !text) return;
+  if (!state.milestones) state.milestones = [];
+  state.milestones.push({ date, text });
+  save();
+  document.getElementById('ms-date').value = '';
+  document.getElementById('ms-text').value = '';
+  renderTimeline();
+}
+
+function deleteMilestone(i) { state.milestones.splice(i, 1); save(); renderTimeline(); }
+
+function renderDefence() {
+  const el = document.getElementById('defence-sections');
+  el.innerHTML = '';
+  if (!state.defenceSections) state.defenceSections = {};
+  DEFENCE_SECTIONS.forEach(s => {
+    const val = state.defenceSections[s.id] || '';
+    el.innerHTML += `<div class="form-row">
+      <label style="font-weight:600;color:var(--text)">${s.title}</label>
+      <textarea oninput="saveDefenceSection('${s.id}',this.value)" placeholder="${s.placeholder}" style="min-height:90px">${val}</textarea>
+    </div>`;
+  });
+  // Reviewer questions
+  renderReviewerQs();
+  makeChecklist('cl-defence', DEFENCE_CHECKS, 'defenceChecks', null);
+  makeChecklist('cl-presentation', PRESENTATION_CHECKS, 'presentationChecks', null);
+}
+
+function saveDefenceSection(id, val) {
+  if (!state.defenceSections) state.defenceSections = {};
+  state.defenceSections[id] = val;
+  save();
+}
+
+function renderReviewerQs() {
+  const el = document.getElementById('reviewer-questions');
+  el.innerHTML = '';
+  (state.reviewerQs || []).forEach((q, i) => {
+    el.innerHTML += `<div style="margin-bottom:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px">
+      <input type="text" value="${q.q}" oninput="updateRQ(${i},'q',this.value)" placeholder="Küsimus" style="margin-bottom:6px">
+      <textarea oninput="updateRQ(${i},'a',this.value)" placeholder="Vastus...">${q.a}</textarea>
+      <button class="btn btn-ghost" style="margin-top:6px;font-size:11px" onclick="deleteRQ(${i})">✕ Kustuta</button>
+    </div>`;
+  });
+}
+
+function addReviewerQ() {
+  if (!state.reviewerQs) state.reviewerQs = [];
+  state.reviewerQs.push({ q: '', a: '' });
+  save();
+  renderReviewerQs();
+}
+
+function updateRQ(i, key, val) {
+  state.reviewerQs[i][key] = val;
+  save();
+}
+
+function deleteRQ(i) { state.reviewerQs.splice(i, 1); save(); renderReviewerQs(); }
+
+// ──────────────────────────────────────────────
+// PROJECT
+// ──────────────────────────────────────────────
+function renderProject() {
+  const p = state.project || {};
+  const fields = ['name','title','supervisor','supervisor2','org','problem','goal','tasks','tech','kutse','ti'];
+  fields.forEach(f => {
+    const el = document.getElementById('p-' + f);
+    if (el && p[f]) el.value = p[f];
+  });
+  updateMinHours();
+}
+
+function saveProject() {
+  state.project = {
+    name: document.getElementById('p-name').value,
+    title: document.getElementById('p-title').value,
+    supervisor: document.getElementById('p-supervisor').value,
+    supervisor2: document.getElementById('p-supervisor2').value,
+    org: document.getElementById('p-org').value,
+    problem: document.getElementById('p-problem').value,
+    goal: document.getElementById('p-goal').value,
+    tasks: document.getElementById('p-tasks').value,
+    tech: document.getElementById('p-tech').value,
+    kutse: document.getElementById('p-kutse').value,
+    ti: document.getElementById('p-ti').value,
+  };
+  save();
+  updateMinHours();
+}
+
+function updateMinHours() {
+  const kutse = document.getElementById('p-kutse')?.value;
+  const map = { taiskutse: '156 tundi', kasutajatoe: '40 tundi', 'it-tehnik': '40 tundi', haldustehnik: '76 tundi' };
+  const el = document.getElementById('p-min-hours');
+  if (el) el.textContent = map[kutse] || '156 tundi';
+}
+
+function saveProjectAndShow() { saveProject(); showPanel('dashboard'); }
+
+// ──────────────────────────────────────────────
+// SOURCES
+// ──────────────────────────────────────────────
+function updateSourceForm() {
+  const type = document.getElementById('src-type').value;
+  const el = document.getElementById('source-form');
+  if (type === 'book') {
+    el.innerHTML = `<div class="form-grid">
+      <div class="form-row"><label>Autor (Perenimi, E.)</label><input type="text" id="s-author" placeholder="Türk, V."></div>
+      <div class="form-row"><label>Ilmumisaasta</label><input type="text" id="s-year" placeholder="2023"></div>
+    </div>
+    <div class="form-row"><label>Pealkiri (kaldkirjas)</label><input type="text" id="s-title" placeholder="Operatsioonisüsteemide haldamine"></div>
+    <div class="form-grid">
+      <div class="form-row"><label>Väljaandmiskoht</label><input type="text" id="s-place" placeholder="Tallinn"></div>
+      <div class="form-row"><label>Kirjastus</label><input type="text" id="s-publisher" placeholder="Avita"></div>
+    </div>`;
+  } else if (type === 'article') {
+    el.innerHTML = `<div class="form-grid">
+      <div class="form-row"><label>Autor (Perenimi, E.)</label><input type="text" id="s-author" placeholder="Hainsalu, O."></div>
+      <div class="form-row"><label>Ilmumisaasta</label><input type="text" id="s-year" placeholder="2024"></div>
+    </div>
+    <div class="form-row"><label>Artikli pealkiri</label><input type="text" id="s-title" placeholder="Artikli pealkiri"></div>
+    <div class="form-grid">
+      <div class="form-row"><label>Väljaande nimetus (kaldkirjas)</label><input type="text" id="s-journal" placeholder="Digi"></div>
+      <div class="form-row"><label>Väljaande number ja leheküljed</label><input type="text" id="s-issue" placeholder="nr 1 (189), lk 36"></div>
+    </div>`;
+  } else if (type === 'web') {
+    el.innerHTML = `<div class="form-grid">
+      <div class="form-row"><label>Autor / organisatsioon</label><input type="text" id="s-author" placeholder="Microsoft"></div>
+      <div class="form-row"><label>Ilmumisaasta</label><input type="text" id="s-year" placeholder="2024"></div>
+    </div>
+    <div class="form-row"><label>Lehe pealkiri</label><input type="text" id="s-title" placeholder="What is Active Directory?"></div>
+    <div class="form-row"><label>URL</label><input type="text" id="s-url" placeholder="https://learn.microsoft.com/..."></div>
+    <div class="form-row"><label>Kasutamise kuupäev</label><input type="text" id="s-date" placeholder="15.01.2025"></div>`;
+  } else {
+    el.innerHTML = `<div class="form-grid">
+      <div class="form-row"><label>Tootja / organisatsioon</label><input type="text" id="s-author" placeholder="Cisco"></div>
+      <div class="form-row"><label>Aasta</label><input type="text" id="s-year" placeholder="2024"></div>
+    </div>
+    <div class="form-row"><label>Juhendi pealkiri</label><input type="text" id="s-title" placeholder="Cisco Catalyst 9000 Configuration Guide"></div>
+    <div class="form-row"><label>URL (kui veebis)</label><input type="text" id="s-url" placeholder="https://..."></div>
+    <div class="form-row"><label>Kasutamise kuupäev</label><input type="text" id="s-date" placeholder="15.01.2025"></div>`;
+  }
+}
+
+function addSource() {
+  if (!state.sources) state.sources = [];
+  const type = document.getElementById('src-type').value;
+  const g = id => document.getElementById(id)?.value?.trim() || '';
+  let src = { type, author: g('s-author'), year: g('s-year'), title: g('s-title') };
+  if (type === 'book') { src.place = g('s-place'); src.publisher = g('s-publisher'); }
+  else if (type === 'article') { src.journal = g('s-journal'); src.issue = g('s-issue'); }
+  else { src.url = g('s-url'); src.accessed = g('s-date'); }
+  if (!src.author || !src.year || !src.title) { alert('Täida vähemalt autor, aasta ja pealkiri!'); return; }
+  state.sources.push(src);
+  save();
+  renderSources();
+  updateSourceForm();
+}
+
+function renderSources() {
+  updateSourceForm();
+  if (!state.sources) state.sources = [];
+  const el = document.getElementById('sources-list');
+  const tag = document.getElementById('src-count-tag');
+  tag.textContent = `${state.sources.length} allikat`;
+  tag.className = 'card-tag ' + (state.sources.length >= 5 ? 'tag-green' : 'tag-yellow');
+  if (!state.sources.length) { el.innerHTML = '<p class="text2">Allikaid pole veel lisatud.</p>'; return; }
+  el.innerHTML = state.sources.map((s, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start">
+      <span class="badge badge-${s.type==='web'?'blue':s.type==='book'?'green':s.type==='article'?'yellow':'purple'}">${s.type}</span>
+      <div style="flex:1;font-size:13px">${formatAPA(s)}</div>
+      <button class="delete-btn" onclick="deleteSource(${i})">✕</button>
+    </div>`).join('');
+  // Generate APA list
+  const sorted = [...state.sources].sort((a, b) => a.author.localeCompare(b.author, 'et'));
+  document.getElementById('apa-output').value = sorted.map(s => formatAPA(s)).join('\n\n');
+}
+
+function formatAPA(s) {
+  if (s.type === 'book') return `${s.author} (${s.year}). ${s.title}. ${s.place}, ${s.publisher}.`;
+  if (s.type === 'article') return `${s.author} (${s.year}). ${s.title}. ${s.journal}, ${s.issue}.`;
+  if (s.type === 'web' || s.type === 'manual') {
+    let r = `${s.author} (${s.year}). ${s.title}.`;
+    if (s.url) r += ` Loetud aadressil: ${s.url}`;
+    if (s.accessed) r += ` [Kasutatud ${s.accessed}].`;
+    return r;
+  }
+  return '';
+}
+
+function deleteSource(i) { state.sources.splice(i, 1); save(); renderSources(); }
+
+function copyAPA() {
+  const el = document.getElementById('apa-output');
+  navigator.clipboard.writeText(el.value).then(() => alert('Kopeeritud lõikelauale!'));
+}
+
+// ──────────────────────────────────────────────
+// STRUCTURE
+// ──────────────────────────────────────────────
+function renderStructure() {
+  const el = document.getElementById('struct-list');
+  el.innerHTML = '';
+  if (!state.structure || !state.structure.length) {
+    el.innerHTML = '<p class="text2">Struktuuri pole veel lisatud. Kasuta nuppe või lae vaikimisi struktuur.</p>';
+    return;
+  }
+  let chNum = 0, subNums = {};
+  state.structure.forEach((s, i) => {
+    if (s.level === 1) { chNum++; subNums[chNum] = 0; }
+    else { if (!subNums[chNum]) subNums[chNum] = 0; subNums[chNum]++; }
+    const num = s.level === 1 ? `${chNum}.` : `${chNum}.${subNums[chNum]}.`;
+    const div = document.createElement('div');
+    div.className = `struct-item level-${s.level}`;
+    div.innerHTML = `<span class="struct-handle">⠿</span>
+      <span class="struct-level mono">${num}</span>
+      <input type="text" value="${s.title}" style="flex:1;background:transparent;border:none;color:var(--text);font-size:${s.level===1?'13px':'12px'};font-weight:${s.level===1?'600':'400'};outline:none"
+        oninput="updateStructTitle(${i},this.value)">
+      <button class="delete-btn" onclick="deleteStruct(${i})">✕</button>`;
+    el.appendChild(div);
+  });
+}
+
+function addChapter() {
+  if (!state.structure) state.structure = [];
+  const title = prompt('Peatüki pealkiri:');
+  if (!title) return;
+  state.structure.push({ level: 1, title: title.toUpperCase() });
+  save(); renderStructure();
+}
+
+function addSubchapter() {
+  if (!state.structure) state.structure = [];
+  const title = prompt('Alapeatüki pealkiri:');
+  if (!title) return;
+  state.structure.push({ level: 2, title });
+  save(); renderStructure();
+}
+
+function updateStructTitle(i, val) { state.structure[i].title = val; save(); }
+function deleteStruct(i) { state.structure.splice(i, 1); save(); renderStructure(); }
+
+function loadDefaultStructure() {
+  state.structure = [
+    { level: 1, title: 'SISSEJUHATUS' },
+    { level: 1, title: 'LAHENDUSE PLANEERIMINE' },
+    { level: 2, title: 'Hetkeolukorra kirjeldus' },
+    { level: 2, title: 'Tehniline ülesanne ja eesmärgid' },
+    { level: 2, title: 'Tegevus- ja ajakava' },
+    { level: 2, title: 'Alternatiivsete lahenduste analüüs' },
+    { level: 1, title: 'LAHENDUSE KIRJELDUS' },
+    { level: 2, title: 'Kasutatud tehnoloogiad ja töövahendid' },
+    { level: 2, title: 'Kasutatud töövõtted ja meetodid' },
+    { level: 2, title: 'Infoturbe arvestamine' },
+    { level: 1, title: 'LAHENDUSE LOOMINE JA PAIGALDAMINE' },
+    { level: 2, title: 'Paigalduse eeltingimused' },
+    { level: 2, title: 'Lahenduse teostamine (samm-sammult)' },
+    { level: 2, title: 'Probleemid ja lahendused' },
+    { level: 1, title: 'TESTIMINE' },
+    { level: 2, title: 'Testiplaaan' },
+    { level: 2, title: 'Testimise tulemused' },
+    { level: 1, title: 'TULEMUSED JA JÄRELDUSED' },
+    { level: 2, title: 'Tulemuste analüüs' },
+    { level: 2, title: 'Edasiarendamise võimalused' },
+    { level: 2, title: 'Eneseanalüüs' },
+    { level: 1, title: 'KOKKUVÕTE' },
+    { level: 1, title: 'KASUTATUD ALLIKATE LOETELU' },
+    { level: 1, title: 'LISAD' },
+    { level: 1, title: 'SUMMARY' },
+  ];
+  save(); renderStructure();
+}
+
+function exportStructure() {
+  if (!state.structure?.length) { alert('Struktuur on tühi!'); return; }
+  let text = 'EKSAMITÖÖ STRUKTUUR\n\n';
+  let ch = 0, subNums = {};
+  state.structure.forEach(s => {
+    if (s.level === 1) { ch++; subNums[ch] = 0; text += `\n${ch}. ${s.title}\n`; }
+    else { subNums[ch]++; text += `  ${ch}.${subNums[ch]}. ${s.title}\n`; }
+  });
+  const a = document.createElement('a');
+  a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
+  a.download = 'eksamitoo_struktuur.txt';
+  a.click();
+}
+
+// ──────────────────────────────────────────────
+// GLOBAL STATS
+// ──────────────────────────────────────────────
+function updateGlobalStats() {
+  // hours
+  const hrs = (state.hours || []).reduce((s, h) => s + h.hours, 0);
+  const el = document.getElementById('stat-hours');
+  if (el) el.textContent = hrs;
+  // content %
+  const allContent = [...CONTENT_CHECKLISTS.general,...CONTENT_CHECKLISTS.intro,...CONTENT_CHECKLISTS.theory,...CONTENT_CHECKLISTS.practical,...CONTENT_CHECKLISTS.summary];
+  const contentKeys = ['checklist_gen','checklist_intro','checklist_theory','checklist_practical','checklist_summary'];
+  let cDone = 0;
+  contentKeys.forEach(k => { cDone += Object.values(state[k]||{}).filter(Boolean).length; });
+  const cEl = document.getElementById('stat-content');
+  if (cEl) cEl.textContent = Math.round(cDone/allContent.length*100) + '%';
+  // format %
+  const allFormat = [...FORMAT_CHECKLISTS.doc,...FORMAT_CHECKLISTS.title,...FORMAT_CHECKLISTS.headings,...FORMAT_CHECKLISTS.style,...FORMAT_CHECKLISTS.tables,...FORMAT_CHECKLISTS.refs,...FORMAT_CHECKLISTS.submit];
+  const fmtKeys = ['format_doc','format_title','format_headings','format_style','format_tables','format_refs','format_submit'];
+  let fDone = 0;
+  fmtKeys.forEach(k => { fDone += Object.values(state[k]||{}).filter(Boolean).length; });
+  const fEl = document.getElementById('stat-format');
+  if (fEl) fEl.textContent = Math.round(fDone/allFormat.length*100) + '%';
+  // sources
+  const sEl = document.getElementById('stat-sources');
+  if (sEl) sEl.textContent = (state.sources||[]).length;
+  // global progress pill
+  const total = allContent.length + allFormat.length;
+  const done = cDone + fDone;
+  const pct = Math.round(done/total*100);
+  const pill = document.getElementById('global-progress');
+  if (pill) pill.textContent = `${pct}% valmis`;
+}
+
+// ──────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────
+load();
+updateSourceForm();
+renderDashboard();
+updateGlobalStats();
+
+// Set today's date in hours panel
+const now = new Date();
+const todayStr = now.toLocaleDateString('et-EE');
+window.addEventListener('DOMContentLoaded', () => {
+  const hDate = document.getElementById('h-date');
+  if (hDate) hDate.value = todayStr;
+});
+</script>
+</body>
+</html>
