@@ -2135,7 +2135,9 @@ window.addEventListener('DOMContentLoaded', () => {
     const loading = addMsg('assistant', 'Mõtlen...', 'assistant loading');
 
     try {
-      const resp = await fetch('/api/chat', {
+      const API_BASE = (location.protocol === 'http:' || location.protocol === 'https:')
+        ? '' : 'https://project--9ef2e42d-c2b5-4072-8e63-d5563da66da4.lovable.app';
+      const resp = await fetch(API_BASE + '/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history }),
