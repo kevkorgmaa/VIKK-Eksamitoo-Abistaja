@@ -1,8 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+
 export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
+      OPTIONS: async () => new Response(null, { status: 204, headers: cors }),
       POST: async ({ request }) => {
         try {
           const { messages } = (await request.json()) as {
@@ -13,14 +20,19 @@ export const Route = createFileRoute("/api/chat")({
           if (!apiKey) {
             return new Response(JSON.stringify({ error: "LOVABLE_API_KEY puudub" }), {
               status: 500,
-              headers: { "Content-Type": "application/json" },
+              headers: { ...cors, "Content-Type": "application/json" },
             });
           }
 
+          const today = new Date().toLocaleDateString("et-EE", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
           const systemPrompt = {
             role: "system" as const,
-            content:
-              "Sa oled abivalmis AI-õpiabistaja Eesti kutsekooli IT-süsteemide nooremspetsialisti eksamiks valmistuvale õpilasele. Vasta alati eesti keeles, selgelt ja konkreetselt. Selgita IT-mõisteid (võrgud, riistvara, OS, turvalisus, klienditugi) lihtsalt ja näidetega. Kui küsimus on ebaselge, küsi täpsustust.",
+            content: `Tänane kuupäev on ${today} (kasuta seda kui kasutaja küsib kuupäeva või aega — ära ütle, et sa ei tea). Sa oled abivalmis AI-õpiabistaja Eesti kutsekooli IT-süsteemide nooremspetsialisti eksamiks valmistuvale õpilasele. Vasta alati eesti keeles, selgelt ja konkreetselt. Selgita IT-mõisteid (võrgud, riistvara, OS, turvalisus, klienditugi) lihtsalt ja näidetega. Kui küsimus on ebaselge, küsi täpsustust.`,
           };
 
           const resp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -39,20 +51,20 @@ export const Route = createFileRoute("/api/chat")({
             if (resp.status === 429) {
               return new Response(
                 JSON.stringify({ error: "Liiga palju päringuid. Proovi hetke pärast uuesti." }),
-                { status: 429, headers: { "Content-Type": "application/json" } },
+                { status: 429, headers: { ...cors, "Content-Type": "application/json" } },
               );
             }
             if (resp.status === 402) {
               return new Response(
                 JSON.stringify({ error: "AI krediit otsas. Lisa krediiti Lovable töötsoonis." }),
-                { status: 402, headers: { "Content-Type": "application/json" } },
+                { status: 402, headers: { ...cors, "Content-Type": "application/json" } },
               );
             }
             const t = await resp.text();
             console.error("AI gateway error:", resp.status, t);
             return new Response(JSON.stringify({ error: "AI viga" }), {
               status: 500,
-              headers: { "Content-Type": "application/json" },
+              headers: { ...cors, "Content-Type": "application/json" },
             });
           }
 
@@ -61,14 +73,14 @@ export const Route = createFileRoute("/api/chat")({
           };
           const content = data.choices?.[0]?.message?.content ?? "";
           return new Response(JSON.stringify({ content }), {
-            headers: { "Content-Type": "application/json" },
+            headers: { ...cors, "Content-Type": "application/json" },
           });
         } catch (e) {
           console.error("chat handler error:", e);
           return new Response(
             JSON.stringify({ error: e instanceof Error ? e.message : "Tundmatu viga" }),
-            { status: 500, headers: { "Content-Type": "application/json" } },
-          );
+            { status: 500, headers: { ...cors, "Content-Type": "application/json" },
+          });
         }
       },
     },
