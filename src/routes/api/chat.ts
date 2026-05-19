@@ -17,10 +17,16 @@ export const Route = createFileRoute("/api/chat")({
             });
           }
 
+          const today = new Date().toLocaleDateString("et-EE", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
           const systemPrompt = {
             role: "system" as const,
             content:
-              "Sa oled abivalmis AI-õpiabistaja Eesti kutsekooli IT-süsteemide nooremspetsialisti eksamiks valmistuvale õpilasele. Vasta alati eesti keeles, selgelt ja konkreetselt. Selgita IT-mõisteid (võrgud, riistvara, OS, turvalisus, klienditugi) lihtsalt ja näidetega. Kui küsimus on ebaselge, küsi täpsustust.",
+              `Tänane kuupäev on ${today} (kasuta seda kui kasutaja küsib kuupäeva või aega — ära ütle, et sa ei tea). Sa oled abivalmis AI-õpiabistaja Eesti kutsekooli IT-süsteemide nooremspetsialisti eksamiks valmistuvale õpilasele. Vasta alati eesti keeles, selgelt ja konkreetselt. Selgita IT-mõisteid (võrgud, riistvara, OS, turvalisus, klienditugi) lihtsalt ja näidetega. Kui küsimus on ebaselge, küsi täpsustust.`,
           };
 
           const resp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
