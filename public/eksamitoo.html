@@ -2106,9 +2106,13 @@ window.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('ai-form');
   const input = document.getElementById('ai-input');
   const sendBtn = document.getElementById('ai-send');
+  const attachBtn = document.getElementById('ai-attach');
+  const fileInput = document.getElementById('ai-file-input');
+  const filesEl = document.getElementById('ai-files');
 
   const history = [];
   let opened = false;
+  const pendingFiles = []; // { name, text }
 
   function addMsg(role, content, cls) {
     const div = document.createElement('div');
@@ -2119,18 +2123,64 @@ window.addEventListener('DOMContentLoaded', () => {
     return div;
   }
 
-  function openPanel() {
-    panel.classList.add('open');
-    if (!opened) {
-      opened = true;
-      addMsg('assistant', 'Tere! Olen sinu AI õpiabistaja. Küsi mida iganes eksami teemal — võrgud, riistvara, OS, turvalisus, klienditugi.');
-    }
-    setTimeout(() => input.focus(), 50);
+  function renderFiles() {
+    filesEl.innerHTML = '';
+    pendingFiles.forEach((f, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'ai-file-chip';
+      chip.textContent = '📄 ' + f.name;
+      const x = document.createElement('button');
+      x.type = 'button'; x.textContent = '✕';
+      x.onclick = () => { pendingFiles.splice(i, 1); renderFiles(); };
+      chip.appendChild(x);
+      filesEl.appendChild(chip);
+    });
   }
-  function closePanel() { panel.classList.remove('open'); }
 
-  fab.addEventListener('click', () => panel.classList.contains('open') ? closePanel() : openPanel());
-  closeBtn.addEventListener('click', closePanel);
+  async function extractPdf(file) {
+    if (!window.pdfjsLib) throw new Error('PDF lugeja pole laetud');
+    const buf = await file.arrayBuffer();
+    const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+    let text = '';
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      text += content.items.map(it => it.str).join(' ') + '\n\n';
+    }
+    return text.trim();
+  }
+
+  async function extractDocx(file) {
+    if (!window.mammoth) throw new Error('DOCX lugeja pole laetud');
+    const buf = await file.arrayBuffer();
+    const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+    return (res.value || '').trim();
+  }
+
+  attachBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    fileInput.value = '';
+    for (const file of files) {
+      const chip = addMsg('assistant', 'Loen faili: ' + file.name + '...', 'assistant loading');
+      try {
+        let text = '';
+        const name = file.name.toLowerCase();
+        if (name.endsWith('.pdf')) text = await extractPdf(file);
+        else if (name.endsWith('.docx')) text = await extractDocx(file);
+        else throw new Error('Toetatud on ainult .pdf ja .docx');
+        if (!text) throw new Error('Tekst on tühi või polnud loetav');
+        // Trim very long text to ~60k chars
+        if (text.length > 60000) text = text.slice(0, 60000) + '\n...[lõigatud]';
+        pendingFiles.push({ name: file.name, text });
+        chip.remove();
+        renderFiles();
+      } catch (err) {
+        chip.remove();
+        addMsg('assistant', 'Faili "' + file.name + '" lugemine ebaõnnestus: ' + (err.message || err), 'error');
+      }
+    }
+  });
 
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -2142,11 +2192,21 @@ window.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const text = input.value.trim();
-    if (!text) return;
+    if (!text && pendingFiles.length === 0) return;
+
+    let fullContent = text;
+    if (pendingFiles.length > 0) {
+      const parts = pendingFiles.map(f => '--- Fail: ' + f.name + ' ---\n' + f.text);
+      fullContent = (text ? text + '\n\n' : '') + 'Manustatud failid:\n\n' + parts.join('\n\n');
+    }
+
+    const displayText = text + (pendingFiles.length ? '\n[+ ' + pendingFiles.map(f => f.name).join(', ') + ']' : '');
     input.value = '';
     sendBtn.disabled = true;
-    addMsg('user', text);
-    history.push({ role: 'user', content: text });
+    addMsg('user', displayText);
+    history.push({ role: 'user', content: fullContent });
+    pendingFiles.length = 0;
+    renderFiles();
 
     const loading = addMsg('assistant', 'Mõtlen...', 'assistant loading');
 
