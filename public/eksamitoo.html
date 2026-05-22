@@ -1288,7 +1288,7 @@ const FORMAT_CHECKLISTS = {
     { id: 'fsub1', text: 'Eksamitöö on digiallkirjastatud (.digidoc)', desc: 'Juhendaja ja eksamitöö koostaja allkirjad' },
     { id: 'fsub2', text: 'Elektrooniline versioon on PDF (.pdf)', desc: 'Ainult PDF, mitte docx' },
     { id: 'fsub3', text: 'Praktiline osa on koos saadetud (.zip)', desc: 'Kui võimalik' },
-    { id: 'fsub4', text: 'Töö on saadetud priit.paap@vikk.ee', desc: 'Tähtaeg: 30.04.2026' },
+    { id: 'fsub4', text: 'Töö on saadetud priit.paap@vikk.ee', desc: 'Tähtaeg: 30.04.2028' },
     { id: 'fsub5', text: 'Töö on retsenseeritud eriala spetsialisti poolt', desc: 'Enne esitlemist' },
   ]
 };
@@ -1330,12 +1330,12 @@ const GENERAL_SKILLS = [
 ];
 
 const TIMELINE_ITEMS = [
-  { date: '14.12.2025', title: 'Eksamitöö kavand valmis', desc: 'Saadetud koolipoolsele juhendajale, praktikapoolsele juhendajale ja osakonnajuhile', key: 'tl1' },
-  { date: '17.03.2026', title: 'Eelkaitsmine', desc: 'Eksamitöö peab olema valmis. Esimene versioon kaitsekõnest koos esitlusega. Toimub koos praktika kaitsmisega.', key: 'tl2' },
-  { date: '05.04.2026', title: 'Eksamitöö teema kinnitamine', desc: 'Käskkirjaga ja registreeritud õppeinfosüsteemis Tahvel. Pärast seda teemat ei muuda!', key: 'tl3' },
-  { date: '19.04.2026', title: 'Töö juhendajale ülevaatamiseks', desc: 'Saadetud juhendajale viimaste soovituste saamiseks', key: 'tl4' },
-  { date: '30.04.2026', title: '⚠️ Eksamitöö esitamine (viimane päev)', desc: 'Digiallkirjastatud PDF + .digidoc + praktiline osa .zip. Saata: priit.paap@vikk.ee', key: 'tl5' },
-  { date: '03.06.2026', title: '🎓 Eksamitöö kaitsmine', desc: 'Kaitsekõne 8 minutit. Riietus korrektne. Komisjon hindab 10 kriteeriumi alusel.', key: 'tl6' },
+  { date: '14.12.2027', title: 'Eksamitöö kavand valmis', desc: 'Saadetud koolipoolsele juhendajale, praktikapoolsele juhendajale ja osakonnajuhile', key: 'tl1' },
+  { date: '17.03.2028', title: 'Eelkaitsmine', desc: 'Eksamitöö peab olema valmis. Esimene versioon kaitsekõnest koos esitlusega. Toimub koos praktika kaitsmisega.', key: 'tl2' },
+  { date: '05.04.2028', title: 'Eksamitöö teema kinnitamine', desc: 'Käskkirjaga ja registreeritud õppeinfosüsteemis Tahvel. Pärast seda teemat ei muuda!', key: 'tl3' },
+  { date: '19.04.2028', title: 'Töö juhendajale ülevaatamiseks', desc: 'Saadetud juhendajale viimaste soovituste saamiseks', key: 'tl4' },
+  { date: '30.04.2028', title: '⚠️ Eksamitöö esitamine (viimane päev)', desc: 'Digiallkirjastatud PDF + .digidoc + praktiline osa .zip. Saata: priit.paap@vikk.ee', key: 'tl5' },
+  { date: '03.06.2028', title: '🎓 Eksamitöö kaitsmine', desc: 'Kaitsekõne 8 minutit. Riietus korrektne. Komisjon hindab 10 kriteeriumi alusel.', key: 'tl6' },
 ];
 
 const DEFENCE_SECTIONS = [
@@ -1805,7 +1805,7 @@ function updateSourceForm() {
     </div>
     <div class="form-row"><label>Lehe pealkiri</label><input type="text" id="s-title" placeholder="What is Active Directory?"></div>
     <div class="form-row"><label>URL</label><input type="text" id="s-url" placeholder="https://learn.microsoft.com/..."></div>
-    <div class="form-row"><label>Kasutamise kuupäev</label><input type="text" id="s-date" placeholder="15.01.2025"></div>`;
+    <div class="form-row"><label>Kasutamise kuupäev</label><input type="text" id="s-date" placeholder="15.01.2027"></div>`;
   } else {
     el.innerHTML = `<div class="form-grid">
       <div class="form-row"><label>Tootja / organisatsioon</label><input type="text" id="s-author" placeholder="Cisco"></div>
@@ -1813,7 +1813,7 @@ function updateSourceForm() {
     </div>
     <div class="form-row"><label>Juhendi pealkiri</label><input type="text" id="s-title" placeholder="Cisco Catalyst 9000 Configuration Guide"></div>
     <div class="form-row"><label>URL (kui veebis)</label><input type="text" id="s-url" placeholder="https://..."></div>
-    <div class="form-row"><label>Kasutamise kuupäev</label><input type="text" id="s-date" placeholder="15.01.2025"></div>`;
+    <div class="form-row"><label>Kasutamise kuupäev</label><input type="text" id="s-date" placeholder="15.01.2027"></div>`;
   }
 }
 
@@ -2058,13 +2058,18 @@ window.addEventListener('DOMContentLoaded', () => {
     resize: none; max-height: 100px;
   }
   #ai-input:focus { outline: none; border-color: var(--accent); }
-  #ai-send {
+  #ai-send, #ai-attach {
     background: var(--accent); color: #fff; border: none;
     border-radius: 8px; padding: 0 14px; cursor: pointer;
     font-weight: 600; font-size: 13px;
   }
+  #ai-attach { background: var(--bg3); color: var(--text); border: 1px solid var(--border); padding: 0 10px; }
+  #ai-attach:hover { background: var(--bg); }
   #ai-send:hover { background: var(--accent2); }
-  #ai-send:disabled { opacity: 0.5; cursor: not-allowed; }
+  #ai-send:disabled, #ai-attach:disabled { opacity: 0.5; cursor: not-allowed; }
+  #ai-files { padding: 6px 12px 0; display: flex; flex-wrap: wrap; gap: 6px; background: var(--bg2); }
+  .ai-file-chip { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 11px; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+  .ai-file-chip button { background: none; border: none; color: var(--text2); cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
 </style>
 
 <button id="ai-fab" title="AI abistaja" aria-label="Ava AI abistaja">💬</button>
@@ -2075,11 +2080,22 @@ window.addEventListener('DOMContentLoaded', () => {
     <button id="ai-close" aria-label="Sulge">✕</button>
   </div>
   <div id="ai-messages"></div>
+  <div id="ai-files"></div>
   <form id="ai-form">
+    <button id="ai-attach" type="button" title="Lisa PDF või DOCX">📎</button>
+    <input type="file" id="ai-file-input" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple style="display:none">
     <textarea id="ai-input" rows="1" placeholder="Küsi midagi eksami teemal..." autocomplete="off"></textarea>
     <button id="ai-send" type="submit">Saada</button>
   </form>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script>
+  if (window['pdfjsLib']) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+</script>
 
 <script>
 (function() {
@@ -2090,9 +2106,13 @@ window.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('ai-form');
   const input = document.getElementById('ai-input');
   const sendBtn = document.getElementById('ai-send');
+  const attachBtn = document.getElementById('ai-attach');
+  const fileInput = document.getElementById('ai-file-input');
+  const filesEl = document.getElementById('ai-files');
 
   const history = [];
   let opened = false;
+  const pendingFiles = []; // { name, text }
 
   function addMsg(role, content, cls) {
     const div = document.createElement('div');
@@ -2103,18 +2123,76 @@ window.addEventListener('DOMContentLoaded', () => {
     return div;
   }
 
+  function renderFiles() {
+    filesEl.innerHTML = '';
+    pendingFiles.forEach((f, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'ai-file-chip';
+      chip.textContent = '📄 ' + f.name;
+      const x = document.createElement('button');
+      x.type = 'button'; x.textContent = '✕';
+      x.onclick = () => { pendingFiles.splice(i, 1); renderFiles(); };
+      chip.appendChild(x);
+      filesEl.appendChild(chip);
+    });
+  }
+
+  async function extractPdf(file) {
+    if (!window.pdfjsLib) throw new Error('PDF lugeja pole laetud');
+    const buf = await file.arrayBuffer();
+    const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+    let text = '';
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      text += content.items.map(it => it.str).join(' ') + '\n\n';
+    }
+    return text.trim();
+  }
+
+  async function extractDocx(file) {
+    if (!window.mammoth) throw new Error('DOCX lugeja pole laetud');
+    const buf = await file.arrayBuffer();
+    const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+    return (res.value || '').trim();
+  }
+
   function openPanel() {
     panel.classList.add('open');
     if (!opened) {
       opened = true;
-      addMsg('assistant', 'Tere! Olen sinu AI õpiabistaja. Küsi mida iganes eksami teemal — võrgud, riistvara, OS, turvalisus, klienditugi.');
+      addMsg('assistant', 'Tere! Olen sinu AI õpiabistaja. Küsi mida iganes eksami teemal — võrgud, riistvara, OS, turvalisus, klienditugi. Saad ka lisada PDF või DOCX faile 📎 nupuga.');
     }
     setTimeout(() => input.focus(), 50);
   }
   function closePanel() { panel.classList.remove('open'); }
-
   fab.addEventListener('click', () => panel.classList.contains('open') ? closePanel() : openPanel());
   closeBtn.addEventListener('click', closePanel);
+
+  attachBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    fileInput.value = '';
+    for (const file of files) {
+      const chip = addMsg('assistant', 'Loen faili: ' + file.name + '...', 'assistant loading');
+      try {
+        let text = '';
+        const name = file.name.toLowerCase();
+        if (name.endsWith('.pdf')) text = await extractPdf(file);
+        else if (name.endsWith('.docx')) text = await extractDocx(file);
+        else throw new Error('Toetatud on ainult .pdf ja .docx');
+        if (!text) throw new Error('Tekst on tühi või polnud loetav');
+        // Trim very long text to ~60k chars
+        if (text.length > 60000) text = text.slice(0, 60000) + '\n...[lõigatud]';
+        pendingFiles.push({ name: file.name, text });
+        chip.remove();
+        renderFiles();
+      } catch (err) {
+        chip.remove();
+        addMsg('assistant', 'Faili "' + file.name + '" lugemine ebaõnnestus: ' + (err.message || err), 'error');
+      }
+    }
+  });
 
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -2126,11 +2204,21 @@ window.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const text = input.value.trim();
-    if (!text) return;
+    if (!text && pendingFiles.length === 0) return;
+
+    let fullContent = text;
+    if (pendingFiles.length > 0) {
+      const parts = pendingFiles.map(f => '--- Fail: ' + f.name + ' ---\n' + f.text);
+      fullContent = (text ? text + '\n\n' : '') + 'Manustatud failid:\n\n' + parts.join('\n\n');
+    }
+
+    const displayText = text + (pendingFiles.length ? '\n[+ ' + pendingFiles.map(f => f.name).join(', ') + ']' : '');
     input.value = '';
     sendBtn.disabled = true;
-    addMsg('user', text);
-    history.push({ role: 'user', content: text });
+    addMsg('user', displayText);
+    history.push({ role: 'user', content: fullContent });
+    pendingFiles.length = 0;
+    renderFiles();
 
     const loading = addMsg('assistant', 'Mõtlen...', 'assistant loading');
 
