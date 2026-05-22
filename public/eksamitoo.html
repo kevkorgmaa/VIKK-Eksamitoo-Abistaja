@@ -2157,6 +2157,18 @@ window.addEventListener('DOMContentLoaded', () => {
     return (res.value || '').trim();
   }
 
+  function openPanel() {
+    panel.classList.add('open');
+    if (!opened) {
+      opened = true;
+      addMsg('assistant', 'Tere! Olen sinu AI õpiabistaja. Küsi mida iganes eksami teemal — võrgud, riistvara, OS, turvalisus, klienditugi. Saad ka lisada PDF või DOCX faile 📎 nupuga.');
+    }
+    setTimeout(() => input.focus(), 50);
+  }
+  function closePanel() { panel.classList.remove('open'); }
+  fab.addEventListener('click', () => panel.classList.contains('open') ? closePanel() : openPanel());
+  closeBtn.addEventListener('click', closePanel);
+
   attachBtn.addEventListener('click', () => fileInput.click());
   fileInput.addEventListener('change', async (e) => {
     const files = Array.from(e.target.files || []);
