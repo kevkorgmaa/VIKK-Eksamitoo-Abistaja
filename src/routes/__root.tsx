@@ -72,14 +72,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "VIKK Abistaja" },
+      { name: "description", content: "VIKK eksamitöö abistaja" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "VIKK Abistaja" },
+      { property: "og:description", content: "VIKK eksamitöö abistaja" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "VIKK Abistaja" },
+      { name: "twitter:description", content: "VIKK eksamitöö abistaja" },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a7d6a613-4483-47df-a060-ee6b1eb0ea4e/id-preview-1501dd1f--9ef2e42d-c2b5-4072-8e63-d5563da66da4.lovable.app-1779430558206.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a7d6a613-4483-47df-a060-ee6b1eb0ea4e/id-preview-1501dd1f--9ef2e42d-c2b5-4072-8e63-d5563da66da4.lovable.app-1779430558206.png" },
     ],
     links: [
       {
