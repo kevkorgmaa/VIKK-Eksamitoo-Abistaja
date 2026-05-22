@@ -2058,13 +2058,18 @@ window.addEventListener('DOMContentLoaded', () => {
     resize: none; max-height: 100px;
   }
   #ai-input:focus { outline: none; border-color: var(--accent); }
-  #ai-send {
+  #ai-send, #ai-attach {
     background: var(--accent); color: #fff; border: none;
     border-radius: 8px; padding: 0 14px; cursor: pointer;
     font-weight: 600; font-size: 13px;
   }
+  #ai-attach { background: var(--bg3); color: var(--text); border: 1px solid var(--border); padding: 0 10px; }
+  #ai-attach:hover { background: var(--bg); }
   #ai-send:hover { background: var(--accent2); }
-  #ai-send:disabled { opacity: 0.5; cursor: not-allowed; }
+  #ai-send:disabled, #ai-attach:disabled { opacity: 0.5; cursor: not-allowed; }
+  #ai-files { padding: 6px 12px 0; display: flex; flex-wrap: wrap; gap: 6px; background: var(--bg2); }
+  .ai-file-chip { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 11px; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+  .ai-file-chip button { background: none; border: none; color: var(--text2); cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
 </style>
 
 <button id="ai-fab" title="AI abistaja" aria-label="Ava AI abistaja">💬</button>
@@ -2075,11 +2080,17 @@ window.addEventListener('DOMContentLoaded', () => {
     <button id="ai-close" aria-label="Sulge">✕</button>
   </div>
   <div id="ai-messages"></div>
+  <div id="ai-files"></div>
   <form id="ai-form">
+    <button id="ai-attach" type="button" title="Lisa PDF või DOCX">📎</button>
+    <input type="file" id="ai-file-input" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple style="display:none">
     <textarea id="ai-input" rows="1" placeholder="Küsi midagi eksami teemal..." autocomplete="off"></textarea>
     <button id="ai-send" type="submit">Saada</button>
   </form>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.mjs" type="module"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
 
 <script>
 (function() {
